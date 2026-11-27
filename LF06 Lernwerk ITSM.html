@@ -1,0 +1,1225 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>LF06 Lernwerk ITSM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Lernordner mit fester Kapitel-Leiste links (Desktop) bzw. Kapitel-Auswahl oben (Handy); je Kapitel eine eigene Seite per #hash. */
+:root{
+  --bg:#EEF2F4; --surface:#FFFFFF; --surface-2:#E3EAEE; --ink:#13212B; --muted:#53636F; --line:#CFD9DF;
+  --accent:#0B5C6B; --accent-ink:#FFFFFF; --accent-soft:#D5EBEE;
+  --signal:#C8701E; --signal-soft:#FBE9D6;
+  --good:#23794A; --good-soft:#DDF1E5; --bad:#B03535; --bad-soft:#F8E0E0; --mid:#A86A0C; --mid-soft:#FBF0D8;
+  --l1:#0B5C6B; --l2:#1A7480; --l3:#2E8A8A; --l4:#468F86; --l5:#C27428; --l6:#A65A14;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E161B; --surface:#141F26; --surface-2:#1B2A33; --ink:#E3EBEF; --muted:#98AAB5; --line:#2A3B46;
+  --accent:#5BBACB; --accent-ink:#06242A; --accent-soft:#123740;
+  --signal:#F0A256; --signal-soft:#3A2814;
+  --good:#5FC48D; --good-soft:#143324; --bad:#EC7C7C; --bad-soft:#3A1A1C; --mid:#E8B456; --mid-soft:#36290F;
+  --l1:#1A6C7A; --l2:#217C86; --l3:#2E8A8A; --l4:#3F8A81; --l5:#B86E26; --l6:#9C5516;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161B; --surface:#141F26; --surface-2:#1B2A33; --ink:#E3EBEF; --muted:#98AAB5; --line:#2A3B46;
+  --accent:#5BBACB; --accent-ink:#06242A; --accent-soft:#123740;
+  --signal:#F0A256; --signal-soft:#3A2814;
+  --good:#5FC48D; --good-soft:#143324; --bad:#EC7C7C; --bad-soft:#3A1A1C; --mid:#E8B456; --mid-soft:#36290F;
+  --l1:#1A6C7A; --l2:#217C86; --l3:#2E8A8A; --l4:#3F8A81; --l5:#B86E26; --l6:#9C5516;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.62 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.6vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.12rem;font-weight:700}
+p{margin:0}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Gerüst ---------- */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:26px 16px 24px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:12px;align-items:center;padding-inline:8px}
+.brand-mark{width:40px;height:40px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 .82rem var(--f-mono);letter-spacing:.02em;flex:none}
+.brand b{font-family:var(--f-display);font-size:1.08rem;display:block;line-height:1.2}
+.brand span{font-size:.8rem;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.nav a{display:grid;grid-template-columns:28px 1fr 18px;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.nav a:hover{background:var(--surface-2)}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.nav .n{font:500 .74rem var(--f-mono);color:var(--muted)}
+.nav a[aria-current="page"] .n{color:var(--accent)}
+.nav .ok{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.7rem;color:transparent}
+.nav .ok.on{background:var(--good);border-color:var(--good);color:var(--bg)}
+.side-foot{margin-top:auto;font-size:.8rem;color:var(--muted);padding-inline:8px;display:flex;flex-direction:column;gap:8px}
+.meter{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+
+.topbar{display:none}
+main{min-width:0;padding-block:44px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:44px}
+.page-head{display:flex;flex-direction:column;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.lead{font-size:1.14rem;color:var(--muted);max-width:66ch}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec > p,.prose{max-width:68ch}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:920px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+    padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:12px;align-items:center}
+  .topbar .brand-mark{width:34px;height:34px;font-size:.72rem}
+  .topbar select{flex:1;min-width:0;font:600 1rem var(--f-body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  main{padding-block:28px 70px}
+}
+
+/* ---------- Bausteine ---------- */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;overflow-x:auto}
+.fig-cap{font-size:.84rem;color:var(--muted);margin-top:12px}
+.merke{background:var(--accent-soft);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.merke::before{content:"Merke";grid-row:span 2;font:600 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:5px;margin-top:3px}
+.merke.warn{background:var(--signal-soft)}
+.merke.warn::before{content:"Achtung";background:var(--signal);color:var(--bg)}
+.merke.tip::before{content:"Eselsbrücke"}
+.exam{border:1px dashed var(--line);border-radius:var(--r);background:var(--surface)}
+.exam summary{cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:baseline;list-style:none;font-weight:600}
+.exam summary::-webkit-details-marker{display:none}
+.exam summary::before{content:"Prüfungsfrage";font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal);flex:none}
+.exam summary::after{content:"Antwort zeigen";margin-left:auto;font:500 .78rem var(--f-mono);color:var(--accent);flex:none}
+.exam[open] summary::after{content:"ausblenden"}
+.exam > div{padding:0 18px 16px;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .k{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ex{font-size:.92rem;color:var(--muted);border-left:3px solid var(--signal);padding-left:12px}
+.ex b{color:var(--ink);font-weight:600}
+ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.tag{display:inline-block;font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:20px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.btn{font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 .85rem var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:20px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:.82rem;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+
+/* Seiten-Fuß */
+.page-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+.pager{display:flex;gap:10px;flex-wrap:wrap}
+.pager a{text-decoration:none;display:flex;flex-direction:column;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:150px}
+.pager a small{font:500 .7rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pager a:hover{border-color:var(--accent)}
+.done-btn[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+
+/* SVG-Farben */
+svg{max-width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:var(--f-body)}
+.sv-box{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5}
+.sv-acc{fill:var(--accent)}
+.sv-acc-t{fill:var(--accent-ink)!important}
+.sv-sig{fill:var(--signal)}
+.sv-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.sv-muted{fill:var(--muted)!important}
+.sv-pill{fill:var(--signal-soft);stroke:var(--signal);stroke-width:1.2}
+
+/* ---------- Startseite ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:end}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;font-size:1.02rem;position:relative}
+.def .eyebrow{display:block;margin-bottom:8px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.chain > div{flex:1 1 140px;background:var(--surface-2);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;position:relative}
+.chain > div b{font-family:var(--f-display);font-size:1rem}
+.chain > div small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.chain > div:last-child{background:var(--accent);color:var(--accent-ink)}
+.chain > div:last-child small{color:var(--accent-ink);opacity:.85}
+.chain .arr{flex:0 0 auto;background:none;padding:0;display:grid;place-items:center;color:var(--muted);font-size:1.3rem}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs .card:first-child{border-style:dashed}
+.vs .card:last-child{border-color:var(--accent)}
+.quote{font-family:var(--f-display);font-size:1.2rem;font-weight:500;line-height:1.35}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.path a{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.path a:hover{border-color:var(--accent)}
+.path .top{display:flex;justify-content:space-between;align-items:center}
+.path b{font-family:var(--f-display);font-size:1.08rem}
+.path span.d{font-size:.88rem;color:var(--muted)}
+.path .st{font:500 .7rem var(--f-mono);color:var(--muted)}
+.path .st.on{color:var(--good)}
+
+/* ---------- Grundlagen ---------- */
+.av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media (max-width:720px){.av{grid-template-columns:minmax(0,1fr)}}
+.av-big{font:800 3rem/1 var(--f-display);letter-spacing:-.02em;color:var(--accent)}
+.av-table td{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.9rem}
+.av-table td:first-child{font-family:var(--f-body);color:var(--muted)}
+.formula{font-family:var(--f-mono);font-size:.88rem;background:var(--surface-2);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:nowrap}
+.spoc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr) auto minmax(0,1.3fr);gap:10px;align-items:center}
+.spoc .col{display:flex;flex-direction:column;gap:6px}
+.spoc .pill{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:.88rem}
+.spoc .hub{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:16px;text-align:center}
+.spoc .hub b{font-family:var(--f-display);font-size:1.15rem;display:block}
+.spoc .lvl{border-left:4px solid var(--l3);background:var(--surface-2);border-radius:6px;padding:8px 10px;font-size:.86rem}
+.spoc .lvl:nth-child(2){border-color:var(--l2)}.spoc .lvl:nth-child(3){border-color:var(--l1)}
+.spoc .arr{color:var(--muted);font-size:1.4rem}
+@media (max-width:640px){.spoc{grid-template-columns:minmax(0,1fr)}.spoc .arr{transform:rotate(90deg);justify-self:center}}
+.port{border:2px solid var(--accent);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.port > .eyebrow{color:var(--accent)}
+.port-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+@media (max-width:640px){.port-cols{grid-template-columns:minmax(0,1fr)}}
+.port-cols > div{border-radius:8px;padding:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.port-cols > div.cat{background:var(--accent-soft);outline:2px solid var(--accent)}
+.port-cols b{font-family:var(--f-display)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px}
+.kpi .v{font:800 2rem/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.86rem;color:var(--muted)}
+.kpi .bar{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.kpi .bar i{display:block;height:100%;background:var(--good)}
+.cloud-t th,.cloud-t td{text-align:center;font-size:.84rem;padding:8px 6px;border-bottom:3px solid var(--surface)}
+.cloud-t th:first-child,.cloud-t td:first-child{text-align:left;color:var(--muted);font-weight:500;padding-left:12px}
+.cloud-t td.you{background:var(--signal-soft);color:var(--ink)}
+.cloud-t td.prov{background:var(--accent-soft);color:var(--ink)}
+.cloud-t .dim{opacity:.32}
+.cloud-t thead th{color:var(--ink);font-family:var(--f-mono)}
+.cloud-t thead th.sel{background:var(--accent);color:var(--accent-ink);border-radius:6px 6px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cloud-info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline}
+.cloud-info .big{font:800 2.2rem/1 var(--f-display);color:var(--accent);grid-row:span 3}
+
+/* ---------- IMAC/R/D ---------- */
+.imac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:760px){.imac{grid-template-columns:minmax(0,1fr)}}
+.imac-node{cursor:pointer}
+.imac-node circle{fill:var(--surface-2);stroke:var(--line);stroke-width:2;transition:fill .2s}
+.imac-node .lt{font:800 26px var(--f-display);text-anchor:middle}
+.imac-node .lw{font:500 10.5px var(--f-mono);text-anchor:middle;fill:var(--muted)}
+.imac-node:hover circle{stroke:var(--accent)}
+.imac-node.on circle{fill:var(--accent);stroke:var(--accent)}
+.imac-node.on text{fill:var(--accent-ink)!important}
+.imac-node:focus{outline:none}
+.imac-node:focus-visible circle{stroke:var(--signal);stroke-width:3}
+.imac-panel{display:flex;flex-direction:column;gap:10px;min-height:250px}
+.imac-panel .big{font:800 3.4rem/1 var(--f-display);color:var(--accent)}
+.server{background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.server .eyebrow{color:var(--signal)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:8px}
+.steps li::before{content:counter(s);font:500 .72rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
+
+/* ---------- Prozesse ---------- */
+.phase-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.phase-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.phase-band button{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--pc)}
+.phase-band button b{font-family:var(--f-display);font-size:.95rem}
+.phase-band button small{font:500 .7rem var(--f-mono);color:var(--muted)}
+.phase-band button[aria-pressed="true"]{background:var(--surface-2);outline:2px solid var(--pc)}
+.ph-strategy{--pc:var(--l1)}.ph-design{--pc:var(--l2)}.ph-transition{--pc:var(--l4)}.ph-operation{--pc:var(--l5)}.ph-csi{--pc:var(--l6)}
+.procs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:680px){.procs{grid-template-columns:minmax(0,1fr)}}
+.proc{border-left:5px solid var(--pc)}
+.proc .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.proc .en{font:500 .76rem var(--f-mono);color:var(--muted)}
+.proc details summary{cursor:pointer;font:500 .8rem var(--f-mono);color:var(--accent)}
+.proc details[open] summary{margin-bottom:8px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--pc)}
+.flow .who{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
+.flow .goal{font-size:.84rem;color:var(--muted)}
+
+/* ---------- ITIL ---------- */
+.v3wheel .seg{stroke:var(--bg);stroke-width:4}
+.svs{border:2px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.svs-row{display:flex;flex-wrap:wrap;gap:10px}
+.svs-row > div{flex:1 1 180px;background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:.88rem}
+.svs-row b{font-family:var(--f-display);display:block}
+.svs-mid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+@media (max-width:640px){.svs-mid{grid-template-columns:minmax(0,1fr)}}
+.svs-io{background:var(--signal-soft);border:1px solid var(--signal);border-radius:8px;padding:10px;text-align:center;font-size:.86rem;font-weight:600}
+.chainbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chainbox .eyebrow{grid-column:1/-1;text-align:center}
+.chainbox div{background:var(--accent-soft);border-radius:6px;padding:8px;font-size:.84rem;text-align:center;font-weight:600;display:flex;flex-direction:column}
+.chainbox div small{font-weight:400;color:var(--muted);font-family:var(--f-mono);font-size:.7rem}
+.chainbox div.plan{grid-column:1/-1;background:var(--accent);color:var(--accent-ink)}
+.chainbox div.plan small{color:var(--accent-ink);opacity:.8}
+.chainbox div.imp{grid-column:1/-1;background:var(--surface-2)}
+@media (max-width:460px){.chainbox{grid-template-columns:minmax(0,1fr)}}
+.principles{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.principles li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;display:flex;flex-direction:column}
+.principles li::before{content:"Prinzip " counter(p);font:500 .7rem var(--f-mono);color:var(--muted)}
+.principles li i{font-family:var(--f-mono);font-style:normal;font-size:.74rem;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.b-good{color:var(--good)}.b-mid{color:var(--mid)}.b-bad{color:var(--bad)}
+td.c-good{background:var(--good-soft)}td.c-mid{background:var(--mid-soft)}td.c-bad{background:var(--bad-soft)}
+.cmp{min-width:680px}
+.cmp td:first-child{font-weight:600;width:28%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:680px){.split{grid-template-columns:minmax(0,1fr)}}
+.split .card:first-child{border-top:5px solid var(--muted)}
+.split .card:last-child{border-top:5px solid var(--accent)}
+
+/* ---------- Rahmenwerke ---------- */
+.fw-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.fw-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.fw-map{grid-template-columns:minmax(0,1fr)}}
+.fw-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--pc)}
+.fw-col h3{font-size:1rem}
+.fw-col p{font-size:.82rem;color:var(--muted)}
+.fw-c1{--pc:var(--l5)}.fw-c2{--pc:var(--bad)}.fw-c3{--pc:var(--l1)}.fw-c4{--pc:var(--l3)}
+.fw{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;font:600 .9rem var(--f-body);background:var(--surface-2);color:var(--ink);border:1px solid transparent;border-radius:8px;padding:9px 11px;cursor:pointer}
+.fw:hover{border-color:var(--pc)}
+.fw[aria-pressed="true"]{background:var(--pc);color:var(--bg)}
+.fw .tag{background:var(--surface)}
+.fw.known{border:1px dashed var(--line);background:transparent;cursor:default}
+.fw-detail{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;min-height:130px}
+.fw-detail h3{font-size:1.3rem}
+.fw-detail .meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+@media (max-width:560px){.fw-detail{grid-template-columns:minmax(0,1fr)}.fw-detail .meta{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+.cert td:not(:first-child){text-align:center;font-family:var(--f-mono)}
+.yes{color:var(--good);font-weight:600}.no{color:var(--muted)}
+
+/* ---------- Maslow ---------- */
+.task{background:var(--signal-soft);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.task .eyebrow{color:var(--signal)}
+.task .quote{font-size:1.3rem}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end}
+@media (max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo h3{margin-bottom:10px}
+.pyr{display:flex;flex-direction:column;gap:3px}
+.tier{border:0;cursor:pointer;height:58px;color:#fff;font:600 .86rem var(--f-body);line-height:1.15;padding:0 18%;background:var(--tc);transition:filter .2s,transform .2s;hyphens:auto;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tier small{display:block;font:500 .66rem var(--f-mono);opacity:.9}
+.tier:hover{filter:brightness(1.08)}
+.tier.on{filter:none;outline:none;transform:scale(1.03);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75)}
+.tier:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--signal)}
+.pyr-legend{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.82rem;color:var(--muted);margin-top:10px}
+.pyr-legend b{color:var(--ink);font-family:var(--f-mono);font-weight:500;font-size:.74rem}
+.stairs{display:flex;flex-direction:column;gap:4px}
+.step{border:0;cursor:pointer;height:58px;width:58%;text-align:left;padding:6px 12px;border-radius:6px;color:#fff;background:var(--tc);font:700 .98rem var(--f-display);display:flex;flex-direction:column;justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.step small{font:500 .68rem var(--f-mono);opacity:.9}
+.step.on{box-shadow:inset 0 0 0 3px rgba(255,255,255,.75);transform:scale(1.03)}
+.step:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--signal)}
+.t1{--tc:var(--l1)}.t2{--tc:var(--l2)}.t3{--tc:var(--l3)}.t4{--tc:var(--l4)}.t5{--tc:var(--l5)}
+.bridge{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start}
+.bridge .mid{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:190px}
+.bridge .mid .k{font:500 .7rem var(--f-mono);color:var(--signal);text-transform:uppercase;letter-spacing:.08em}
+.bridge .mid b{font-family:var(--f-display);font-size:1.15rem;color:var(--ink)}
+.bridge h4{margin:0;font-family:var(--f-display);font-size:1.05rem}
+.bridge .side-t{display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.bridge .bridge-text{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:640px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge .mid{max-width:none;align-items:flex-start;text-align:left}}
+.answer{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.answer .eyebrow{color:var(--accent-ink);opacity:.8}
+.answer p{font-size:1.04rem;max-width:70ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.92rem}
+.facts dt{font:500 .76rem var(--f-mono);color:var(--muted);padding-top:3px}
+.facts dd{margin:0}
+.it-pyr{display:flex;flex-direction:column;gap:4px;align-items:center}
+.it-pyr div{background:var(--surface-2);border-radius:6px;padding:8px 10px;text-align:center;font-size:.86rem;border-bottom:3px solid var(--tc)}
+.it-pyr div b{display:block;font-family:var(--f-display)}
+
+/* ---------- Quiz ---------- */
+.fc-wrap{display:flex;flex-direction:column;gap:14px}
+.fc{perspective:1200px;min-height:280px;cursor:pointer}
+.fc-in{position:relative;width:100%;min-height:280px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px;justify-content:center;border:1px solid var(--line);overflow:auto}
+.fc-front{background:var(--surface)}
+.fc-back{background:var(--accent-soft);transform:rotateY(180deg)}
+.fc-face .q{font:700 1.35rem/1.3 var(--f-display)}
+.fc-face .a{font-size:1rem}
+.fc-face .hint{font:500 .74rem var(--f-mono);color:var(--muted);margin-top:auto}
+.fc-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.fc-count{font:500 .85rem var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.b-know{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.b-again{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="topbar">
+  <div class="brand-mark" aria-hidden="true">LF06</div>
+  <label class="eyebrow" for="navSelect" style="position:absolute;left:-9999px">Kapitel wählen</label>
+  <select id="navSelect"></select>
+</div>
+
+<div class="app">
+  <aside class="side" aria-label="Kapitel">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">LF06</div><div><b>Lernwerk ITSM</b><span>Lernfeld 6 · Azubi-Ausgabe</span></div></div>
+    <ul class="nav" id="nav"></ul>
+    <div class="side-foot">
+      <span id="progressText">0 von 7 Kapiteln gelernt</span>
+      <div class="meter"><i id="progressBar"></i></div>
+      <span>Dein Fortschritt bleibt nur in diesem Browser gespeichert.</span>
+    </div>
+  </aside>
+
+<main>
+
+<!-- =================================================== START -->
+<section class="page" data-page="start">
+  <header class="page-head">
+    <span class="eyebrow">LF06 · Überblick</span>
+    <div class="hero">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h1>IT-Service-Management verstehen</h1>
+        <p class="lead">Sieben Kapitel aus deinen Unterlagen, aufbereitet mit Grafiken, Beispielen und Prüfungsfragen. Am Ende kannst du dich mit Lernkarten selbst abfragen.</p>
+      </div>
+      <div class="def">
+        <span class="eyebrow">Definition</span>
+        <p>IT-Service-Management (ITSM) bezeichnet die <b>Gesamtheit von Maßnahmen und Methoden</b>, die nötig sind, um die bestmögliche Unterstützung von <b>Geschäftsprozessen (GP)</b> durch die IT-Organisation zu erreichen.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Das Grundprinzip</span><h2>Die IT liefert Services, damit das Geschäft läuft</h2></div>
+    <p>Die IT ist kein Selbstzweck. Sie betreibt Technik, um daraus Services zu machen. Diese Services unterstützen Geschäftsprozesse, und die Geschäftsprozesse erzeugen den Nutzen für Kunden und Unternehmen.</p>
+    <div class="fig">
+      <div class="chain">
+        <div><span class="eyebrow">Basis</span><b>IT-Organisation</b><small>Menschen, Server, Netzwerk, Software</small></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div><span class="eyebrow">Ergebnis</span><b>IT-Service</b><small>z. B. E-Mail, Onlineshop, Cloud-Speicher</small></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div><span class="eyebrow">Nutzen</span><b>Geschäftsprozess</b><small>z. B. Bestellungen annehmen, Rechnungen schreiben</small></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div><span class="eyebrow">Ziel</span><b>Kunde &amp; Unternehmen</b><small>zufrieden, Umsatz, Wettbewerbsvorteil</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Der Wandel</span><h2>Von Technik-Denken zu Service-Denken</h2></div>
+    <p>ITSM beschreibt den Wandel der Informationstechnik zur <b>Kunden- und Serviceorientierung</b>. Derselbe Sachverhalt klingt vorher und nachher ganz anders:</p>
+    <div class="vs">
+      <div class="card"><span class="k">Früher · technikorientiert</span><p class="quote">„Wir betreiben den Exchange-Server SRV-MAIL-02.“</p><p class="ex">Fokus auf Geräte und Software. Der Kunde weiß nicht, was er davon hat.</p></div>
+      <div class="card"><span class="k">ITSM · service- und kundenorientiert</span><p class="quote">„Wir liefern den Service E-Mail mit 99,9 % Verfügbarkeit, damit der Vertrieb Angebote verschicken kann.“</p><p class="ex">Fokus auf Nutzen, vereinbarte Qualität und messbare Ziele.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Lernpfad</span><h2>Die Kapitel</h2></div>
+    <p>Die Reihenfolge baut aufeinander auf. Die ISO/IEC 20000 ist hier bewusst nicht erklärt, weil du sie schon gelernt hast.</p>
+    <div class="path" id="pathGrid"></div>
+  </section>
+  <footer class="page-foot" data-foot="start"></footer>
+</section>
+
+<!-- =================================================== GRUNDLAGEN -->
+<section class="page" data-page="grundlagen" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 1 · Rahmenbedingungen</span>
+    <h1>Servicearten und Serviceangebote</h1>
+    <p class="lead">Die Begriffe, die in jedem ITSM-Gespräch fallen: Verfügbarkeit, Servicedesk, Portfolio und Katalog, SLA und KPI, SOA und die Cloud-Modelle.</p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Serviceverfügbarkeit</span><h2>Wie lange muss ein Service laufen?</h2></div>
+    <p>Die Serviceverfügbarkeit beschreibt, wie lange ein Service verfügbar sein muss. Sie wird als Prozentwert vereinbart. Erst wenn man den Wert in Ausfallzeit umrechnet, merkt man, wie streng er ist. Wähle einen Wert:</p>
+    <div class="fig">
+      <div class="seg" id="avSeg" role="group" aria-label="Verfügbarkeit wählen"></div>
+      <div class="av" style="margin-top:18px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="eyebrow">Vereinbarte Verfügbarkeit</span>
+          <div class="av-big" id="avBig">99,9 %</div>
+          <p id="avText" style="font-size:.95rem"></p>
+          <div class="formula">Verfügbarkeit = (vereinbarte Zeit − Ausfallzeit) ÷ vereinbarte Zeit × 100</div>
+        </div>
+        <table class="av-table" aria-label="Erlaubte Ausfallzeit">
+          <thead><tr><th>Zeitraum</th><th>erlaubter Ausfall</th></tr></thead>
+          <tbody id="avBody"></tbody>
+        </table>
+      </div>
+      <p class="fig-cap">Rechnung bei Betrieb rund um die Uhr (24/7): ein Jahr hat 8.760 Stunden.</p>
+    </div>
+    <p class="ex"><b>Beispiel aus deinen Unterlagen:</b> Ein Onlineshop muss 24 Stunden am Tag verfügbar sein. Vereinbart sind 99,9 % pro Jahr. Damit darf er im ganzen Jahr nur knapp 8 Stunden und 46 Minuten ausfallen.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Servicedesk</span><h2>Die zentrale Anlaufstelle</h2></div>
+    <p>Der Servicedesk ist die zentrale Anlaufstelle für Kunden und Mitarbeitende bei IT-Problemen oder Serviceanfragen. Man nennt ihn auch <b>SPOC</b> (Single Point of Contact): Egal welches Anliegen, man meldet sich immer an derselben Stelle.</p>
+    <div class="fig">
+      <div class="spoc">
+        <div class="col"><span class="eyebrow">Nutzer melden sich per</span><div class="pill">Telefon</div><div class="pill">E-Mail</div><div class="pill">Self-Service-Portal</div></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div class="hub"><b>Servicedesk</b><small>SPOC · nimmt auf, erfasst Ticket, löst oder leitet weiter</small></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div class="col"><span class="eyebrow">Bei Bedarf weiter an</span><div class="lvl"><b>1st Level</b> · Standardfälle sofort lösen</div><div class="lvl"><b>2nd Level</b> · Fachleute, z. B. Netzwerk-Team</div><div class="lvl"><b>3rd Level</b> · Spezialisten oder Hersteller</div></div>
+      </div>
+    </div>
+    <p class="ex"><b>Beispiel:</b> Ein Mitarbeiter kann sich nicht anmelden und ruft den Servicedesk an, um Hilfe zu erhalten.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Serviceportfolio und Servicekatalog</span><h2>Alles, was es gibt, und alles, was man bestellen kann</h2></div>
+    <div class="fig">
+      <div class="port">
+        <span class="eyebrow">Serviceportfolio · alle angebotenen und geplanten Services</span>
+        <div class="port-cols">
+          <div><b>Service-Pipeline</b><span>geplant oder in Entwicklung</span><span class="tag">z. B. KI-Chatbot</span></div>
+          <div class="cat"><b>Servicekatalog</b><span>nur die <b>aktuell verfügbaren</b> Services, für Kunden sichtbar</span><div style="display:flex;flex-wrap:wrap;gap:4px"><span class="tag">Cloud-Speicher</span><span class="tag">E-Mail-Service</span><span class="tag">Netzwerkbetreuung</span><span class="tag">Helpdesk</span></div></div>
+          <div><b>Ausgemustert</b><span>nicht mehr angeboten</span><span class="tag">z. B. Fax-Server</span></div>
+        </div>
+      </div>
+      <p class="fig-cap">Der Katalog ist ein Teil des Portfolios. Das Portfolio ist die Gesamtsicht für die Planung, der Katalog das „Schaufenster“ für Kunden.</p>
+    </div>
+    <p class="ex"><b>Beispiel:</b> Ein Mitarbeiter kann im Servicekatalog einen neuen Laptop oder Zugriffsrechte bestellen.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Service-Level-Management</span><h2>SLA, OLA und UC</h2></div>
+    <p>Das Service-Level-Management (SLM) überwacht, ob die vereinbarten Serviceleistungen eingehalten werden. Die vereinbarte Leistung steht im <b>SLA</b> (Service Level Agreement). Damit die IT das SLA halten kann, braucht sie selbst Zusagen von innen und von außen:</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Kunde und IT-Provider sind per SLA verbunden, der Provider mit internen Teams per OLA und mit externen Lieferanten per UC">
+        <line class="sv-line" x1="180" y1="125" x2="300" y2="125"/>
+        <path class="sv-line" d="M470 112 C530 112 530 62 590 62"/>
+        <path class="sv-line" d="M470 138 C530 138 530 190 590 190"/>
+        <rect class="sv-box" x="20" y="88" width="160" height="74" rx="10"/>
+        <text x="100" y="120" text-anchor="middle" font-weight="700" font-size="16">Kunde</text>
+        <text x="100" y="142" text-anchor="middle" font-size="12" class="sv-muted">z. B. Vertrieb</text>
+        <rect class="sv-acc" x="300" y="84" width="170" height="82" rx="10"/>
+        <text x="385" y="120" text-anchor="middle" font-weight="700" font-size="16" class="sv-acc-t">IT-Service-</text>
+        <text x="385" y="140" text-anchor="middle" font-weight="700" font-size="16" class="sv-acc-t">Provider</text>
+        <rect class="sv-box" x="590" y="24" width="160" height="76" rx="10"/>
+        <text x="670" y="56" text-anchor="middle" font-weight="700" font-size="14">Interne Teams</text>
+        <text x="670" y="76" text-anchor="middle" font-size="12" class="sv-muted">z. B. Netzwerk, DB</text>
+        <rect class="sv-box" x="590" y="152" width="160" height="76" rx="10"/>
+        <text x="670" y="184" text-anchor="middle" font-weight="700" font-size="14">Externe Lieferanten</text>
+        <text x="670" y="204" text-anchor="middle" font-size="12" class="sv-muted">z. B. Hosting, Provider</text>
+        <rect class="sv-pill" x="208" y="98" width="64" height="26" rx="13"/><text x="240" y="116" text-anchor="middle" font-size="13" font-weight="700">SLA</text>
+        <rect class="sv-pill" x="498" y="62" width="64" height="26" rx="13"/><text x="530" y="80" text-anchor="middle" font-size="13" font-weight="700">OLA</text>
+        <rect class="sv-pill" x="498" y="164" width="64" height="26" rx="13"/><text x="530" y="182" text-anchor="middle" font-size="13" font-weight="700">UC</text>
+      </svg>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="k">SLA · Service Level Agreement</span><p>Vereinbarung zwischen IT und <b>Kunde</b> über die Leistung.</p></div>
+      <div class="card"><span class="k">OLA · Operational Level Agreement</span><p>Vereinbarung <b>innerhalb</b> der eigenen Organisation, z. B. mit dem Netzwerk-Team.</p></div>
+      <div class="card"><span class="k">UC · Underpinning Contract</span><p>Vertrag mit einem <b>externen</b> Lieferanten (Drittpartei).</p></div>
+    </div>
+    <p class="ex"><b>Beispiel:</b> Im Vertrag steht, dass Störungen innerhalb von 4 Stunden bearbeitet werden müssen. Das SLM kontrolliert die Einhaltung. Damit das klappt, muss z. B. auch der Hosting-Partner per UC innerhalb von 2 Stunden reagieren.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Key Performance Indicator</span><h2>KPIs machen Qualität messbar</h2></div>
+    <p>Ein KPI ist eine Kennzahl zur Messung der Servicequalität. Ohne Kennzahl kann man nicht beweisen, ob ein SLA eingehalten wurde. Die drei Werte aus deinen Unterlagen als Beispiel-Dashboard:</p>
+    <div class="kpis">
+      <div class="kpi"><span class="l">Tickets in 24 h gelöst</span><span class="v">95 %</span><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="kpi"><span class="l">Ø Reaktionszeit</span><span class="v">30 min</span><div class="bar"><i style="width:50%"></i></div><span class="l">Ziel z. B. höchstens 60 min</span></div>
+      <div class="kpi"><span class="l">Kundenzufriedenheit</span><span class="v">4,8 / 5</span><div class="bar"><i style="width:96%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Service-Oriented Architecture</span><h2>SOA: Ein System aus kleinen Diensten</h2></div>
+    <p>Bei einer SOA bestehen IT-Systeme aus einzelnen Diensten (Services), die miteinander kommunizieren. Jeder Service arbeitet selbstständig und kann separat aktualisiert werden.</p>
+    <div class="fig">
+      <svg viewBox="0 0 700 250" role="img" aria-label="Ein Onlineshop ruft drei eigenständige Services auf: Login, Zahlung und Versand">
+        <path class="sv-line" d="M350 78 V118 M130 118 H570 M130 118 V150 M350 118 V150 M570 118 V150"/>
+        <rect class="sv-acc" x="230" y="18" width="240" height="60" rx="10"/>
+        <text x="350" y="46" text-anchor="middle" font-weight="700" font-size="16" class="sv-acc-t">Onlineshop</text>
+        <text x="350" y="65" text-anchor="middle" font-size="12" class="sv-acc-t">ruft die Dienste über Schnittstellen auf</text>
+        <g>
+          <rect class="sv-box" x="40" y="150" width="180" height="70" rx="10"/>
+          <text x="130" y="180" text-anchor="middle" font-weight="700" font-size="15">Login-Service</text>
+          <text x="130" y="200" text-anchor="middle" font-size="11.5" class="sv-muted">prüft Benutzer</text>
+        </g>
+        <g>
+          <rect class="sv-box" x="260" y="150" width="180" height="70" rx="10"/>
+          <text x="350" y="180" text-anchor="middle" font-weight="700" font-size="15">Zahlungs-Service</text>
+          <text x="350" y="200" text-anchor="middle" font-size="11.5" class="sv-muted">bucht den Betrag ab</text>
+        </g>
+        <g>
+          <rect class="sv-box" x="480" y="150" width="180" height="70" rx="10"/>
+          <text x="570" y="180" text-anchor="middle" font-weight="700" font-size="15">Versand-Service</text>
+          <text x="570" y="200" text-anchor="middle" font-size="11.5" class="sv-muted">erstellt das Paketlabel</text>
+        </g>
+        <rect class="sv-pill" x="485" y="100" width="98" height="24" rx="12"/><text x="534" y="117" text-anchor="middle" font-size="11.5" font-weight="600">Update allein</text>
+      </svg>
+      <p class="fig-cap">Wird der Versand-Service aktualisiert, laufen Login und Zahlung unverändert weiter.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Cloud-Plattformen von Providern</span><h2>IaaS, PaaS, SaaS und FaaS</h2></div>
+    <p>Die vier Modelle unterscheiden sich darin, <b>wer was verwaltet</b>. Je weiter rechts, desto mehr übernimmt der Provider. Wähle ein Modell:</p>
+    <div class="fig" style="display:flex;flex-direction:column;gap:16px">
+      <div class="seg" id="cloudSeg" role="group" aria-label="Cloud-Modell wählen"></div>
+      <div class="cloud-info" id="cloudInfo"></div>
+      <div style="overflow-x:auto">
+        <table class="cloud-t" id="cloudTable" style="min-width:560px"></table>
+      </div>
+      <div class="legend"><span><i style="background:var(--signal-soft);outline:1px solid var(--signal)"></i>verwaltest du (Kunde)</span><span><i style="background:var(--accent-soft);outline:1px solid var(--accent)"></i>verwaltet der Provider</span></div>
+    </div>
+    <div class="merke tip"><b>Kurzformel</b><span>IaaS = Infrastruktur mieten · PaaS = Plattform mieten · SaaS = Software mieten · FaaS = einzelne Funktionen ausführen lassen</span></div>
+  </section>
+
+  <details class="exam"><summary>Was ist der Unterschied zwischen Serviceportfolio und Servicekatalog?</summary><div><p>Das <b>Serviceportfolio</b> enthält alle Services: geplante, aktive und ausgemusterte. Der <b>Servicekatalog</b> ist ein Teil davon und enthält nur die aktuell verfügbaren Services, die Kunden bestellen können.</p></div></details>
+  <details class="exam"><summary>Ein Unternehmen will eigene Software in der Cloud betreiben, sich aber nicht um Betriebssysteme kümmern. Welches Modell passt?</summary><div><p><b>PaaS.</b> Der Provider stellt Infrastruktur, Betriebssystem und Laufzeitumgebung. Der Kunde verwaltet nur noch seine Anwendungen und Daten, z. B. mit Azure App Service oder Google App Engine.</p></div></details>
+  <footer class="page-foot" data-foot="grundlagen"></footer>
+</section>
+
+<!-- =================================================== IMAC -->
+<section class="page" data-page="imacrd" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 2 · Lebenszyklus</span>
+    <h1>IMAC/R/D: Das Leben eines IT-Geräts</h1>
+    <p class="lead">Viele Unternehmen beschreiben ihre Serviceangebote entlang des IMAC/R/D-Lebenszyklus. Jeder Buchstabe ist eine Phase, die ein Gerät oder System durchläuft. Klicke die Phasen an und verfolge einen Server von der Installation bis zur Entsorgung.</p>
+  </header>
+
+  <section class="sec">
+    <div class="fig imac">
+      <svg viewBox="0 0 360 320" id="imacSvg" role="group" aria-label="IMAC/R/D-Kreislauf">
+        <circle cx="180" cy="160" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>
+        <g fill="var(--muted)">
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(239,57.8) rotate(30)"/>
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(298,160) rotate(90)"/>
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(239,262.2) rotate(150)"/>
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(121,262.2) rotate(210)"/>
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(62,160) rotate(270)"/>
+          <path d="M-6,-5 L6,0 L-6,5 Z" transform="translate(121,57.8) rotate(330)" opacity=".45"/>
+        </g>
+        <text x="180" y="156" text-anchor="middle" font-family="var(--f-display)" font-weight="800" font-size="24">IMAC/R/D</text>
+        <text x="180" y="178" text-anchor="middle" font-size="11.5" class="sv-muted">Lebenszyklus</text>
+      </svg>
+      <div class="imac-panel" id="imacPanel" aria-live="polite"></div>
+    </div>
+    <p class="fig-cap">Der gestrichelte Pfeil von Dispose zurück zu Install zeigt: Wird ein Gerät entsorgt, beginnt mit dem Nachfolger ein neuer Zyklus.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Alle Phasen auf einen Blick</span><h2>Die sechs Buchstaben</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Phase</th><th>Bedeutung</th><th>Typische Tätigkeit</th></tr></thead>
+      <tbody>
+        <tr><td><b>I</b> · Install</td><td>Installation und Inbetriebnahme neuer Hardware oder Software</td><td>Betriebssystem, Anwendersoftware, Kommunikationstools, Arbeitsplatz einrichten</td></tr>
+        <tr><td><b>M</b> · Move</td><td>Umzug oder Verlagerung von IT-Geräten bzw. Arbeitsplätzen</td><td>Daten sichern, abbauen, transportieren, wieder anschließen</td></tr>
+        <tr><td><b>A</b> · Add</td><td>Erweiterung eines bestehenden Systems um Komponenten oder Funktionen</td><td>mehr RAM, zusätzliche Festplatte, neues Software-Modul</td></tr>
+        <tr><td><b>C</b> · Change</td><td>Änderung oder Anpassung einer bestehenden Konfiguration</td><td>CPU tauschen, Einstellungen ändern</td></tr>
+        <tr><td><b>R</b> · Remove</td><td>Entfernung aus dem produktiven Einsatz</td><td>Nutzer migrieren, Server außer Betrieb nehmen</td></tr>
+        <tr><td><b>D</b> · Dispose</td><td>Fachgerechte Aussonderung und Entsorgung</td><td>Daten sicher löschen, verkaufen oder entsorgen (Datenschutz- und Umweltvorschriften)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="merke warn"><b>Remove ist nicht Dispose</b><span>Bei <b>Remove</b> wird etwas nur aus dem Betrieb genommen, es existiert noch. Bei <b>Dispose</b> wird es endgültig ausgesondert: Daten löschen, abschreiben, verkaufen oder entsorgen.</span></div>
+    <div class="merke"><b>Add und Change treten oft zusammen auf</b><span>Im Server-Beispiel wird gleichzeitig RAM ergänzt (Add) und die CPU getauscht (Change).</span></div>
+  </section>
+
+  <details class="exam"><summary>Ordne zu: Ein Unternehmen zieht an einen neuen Standort und nimmt seine Server mit.</summary><div><p><b>Move.</b> Vorher werden die Daten gesichert, damit sie bei einem Verlust beim Transport wiederhergestellt werden können.</p></div></details>
+  <details class="exam"><summary>Warum ist bei Dispose der Datenschutz wichtig?</summary><div><p>Auf ausgesonderten Geräten können noch personenbezogene oder vertrauliche Daten liegen. Sie müssen vor Verkauf oder Entsorgung sicher gelöscht werden. Zusätzlich gelten Umweltvorschriften für die Entsorgung von Elektroschrott.</p></div></details>
+  <footer class="page-foot" data-foot="imacrd"></footer>
+</section>
+
+<!-- =================================================== PROZESSE -->
+<section class="page" data-page="prozesse" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 3 · Teilbereiche und Prozesse</span>
+    <h1>Die ITSM-Prozesse</h1>
+    <p class="lead">Deine Unterlagen nennen 19 Teilbereiche. Hier sind sie den fünf Phasen des ITIL-v3-Lebenszyklus zugeordnet. So siehst du, wann im Leben eines Services welcher Prozess arbeitet. Filtere nach Phase:</p>
+  </header>
+
+  <section class="sec">
+    <div class="phase-band" id="phaseBand" role="group" aria-label="Nach Phase filtern"></div>
+    <div class="procs" id="procGrid"></div>
+    <p class="fig-cap">Requirements Engineering und Data Management sind keine eigenen ITIL-v3-Prozesse. Sie stehen in deinen Unterlagen und sind hier als „Ergänzung“ markiert.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Die vier, die man oft verwechselt</span><h2>Incident, Problem, Change und Request</h2></div>
+    <p>Ein Fall, vier Prozesse. Der VPN-Zugang fällt bei mehreren Leuten immer wieder aus:</p>
+    <div class="flow">
+      <div style="--pc:var(--l5)"><span class="who">1 · Incident</span><b>„VPN geht nicht!“</b><p class="goal">Ziel: Service so schnell wie möglich wiederherstellen.</p><p style="font-size:.88rem">Der Servicedesk startet den VPN-Client neu. Die Person kann weiterarbeiten. Das ist ein Workaround, die Ursache bleibt.</p></div>
+      <div style="--pc:var(--l6)"><span class="who">2 · Problem</span><b>„Warum passiert das ständig?“</b><p class="goal">Ziel: Ursache finden, Wiederholung verhindern.</p><p style="font-size:.88rem">Die Analyse vieler gleicher Incidents zeigt: ein fehlerhafter Treiber ist schuld.</p></div>
+      <div style="--pc:var(--l4)"><span class="who">3 · Change</span><b>„Treiber-Update ausrollen“</b><p class="goal">Ziel: Nützliche Änderung ohne Schaden für den Betrieb.</p><p style="font-size:.88rem">Das Update wird geprüft, genehmigt, getestet und am Wochenende eingespielt.</p></div>
+      <div style="--pc:var(--l2)"><span class="who">Abgrenzung · Request</span><b>„Ich brauche einen VPN-Zugang.“</b><p class="goal">Ziel: Standardanfrage erfüllen.</p><p style="font-size:.88rem">Nichts ist kaputt. Es ist ein Service Request, z. B. wie eine Passwort-Änderung.</p></div>
+    </div>
+    <div class="merke"><b>Incident ≠ Problem</b><span>Ein <b>Incident</b> ist eine einzelne Störung: schnell beheben. Ein <b>Problem</b> ist die unbekannte Ursache hinter einem oder mehreren Incidents: gründlich analysieren.</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Wissen und Konfiguration</span><h2>CMDB und SKMS</h2></div>
+    <div class="grid2">
+      <div class="card"><span class="k">CMDB · Configuration Management Database</span><p>Speichert alle <b>Configuration Items (CIs)</b>, also Bausteine wie Server, Switches, Software, Verträge, mit ihren Beziehungen. Aktuelle und historische Informationen.</p><p class="ex"><b>Beispiel:</b> SRV-WEB-01 hostet den Webshop und hängt am Switch SW-03.</p></div>
+      <div class="card"><span class="k">SKMS · Service Knowledge Management System</span><p>Zentrales Repository für Daten, Informationen und Wissen über den ganzen Service-Lebenszyklus. Meist kein einzelnes System, sondern verteilt über mehrere Datenquellen. Die CMDB ist ein Teil davon.</p></div>
+    </div>
+  </section>
+
+  <details class="exam"><summary>Was ist das Ziel von Incident Management?</summary><div><p>Einen gestörten IT-Service für den Anwender <b>so schnell wie möglich wiederherzustellen</b> und den normalen Betrieb wieder aufzunehmen. Die Ursachenforschung übernimmt Problem Management.</p></div></details>
+  <details class="exam"><summary>Wie heißt Change Management in ITIL 4?</summary><div><p><b>Change Enablement</b> (in frühen ITIL-4-Veröffentlichungen „Change Control“). ITIL 4 sieht es als Practice, nicht mehr als fest vorgegebenen Prozess.</p></div></details>
+  <footer class="page-foot" data-foot="prozesse"></footer>
+</section>
+
+<!-- =================================================== ITIL -->
+<section class="page" data-page="itil" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 4 · Versionen</span>
+    <h1>ITIL v3 und ITIL 4 im Vergleich</h1>
+    <p class="lead">ITIL v3 denkt in einem festen Lebenszyklus mit Prozessen. ITIL 4 denkt in Wertschöpfung mit flexiblen Practices. Die Bilder zeigen den Unterschied in der Denkweise.</p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">ITIL v3 · Fokus Business Alignment</span><h2>Der Service-Lebenszyklus</h2></div>
+    <div class="grid2" style="align-items:center">
+      <div class="fig" style="display:grid;place-items:center">
+        <svg viewBox="0 0 320 320" class="v3wheel" role="img" aria-label="ITIL v3 Lebenszyklus: Strategy in der Mitte, umgeben von Design, Transition und Operation, außen Continual Service Improvement" style="max-width:320px">
+          <defs><path id="csiArc" d="M 28,160 A 132,132 0 1,1 292,160"/></defs>
+          <circle cx="160" cy="160" r="132" fill="none" stroke="var(--l6)" stroke-width="30"/>
+          <text font-size="12.5" font-weight="700" letter-spacing="1" style="fill:#fff"><textPath href="#csiArc" startOffset="50%" text-anchor="middle" dominant-baseline="middle">CONTINUAL SERVICE IMPROVEMENT</textPath></text>
+          <path class="seg" fill="var(--l2)" d="M160,50 A110,110 0 0 1 255.26,215 L213.69,191 A62,62 0 0 0 160,98 Z"/>
+          <path class="seg" fill="var(--l4)" d="M255.26,215 A110,110 0 0 1 64.74,215 L106.31,191 A62,62 0 0 0 213.69,191 Z"/>
+          <path class="seg" fill="var(--l5)" d="M64.74,215 A110,110 0 0 1 160,50 L160,98 A62,62 0 0 0 106.31,191 Z"/>
+          <circle cx="160" cy="160" r="58" fill="var(--l1)"/>
+          <text x="160" y="156" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">Service</text>
+          <text x="160" y="173" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">Strategy</text>
+          <text x="232" y="121" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">Design</text>
+          <text x="160" y="244" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">Transition</text>
+          <text x="88" y="121" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:#fff">Operation</text>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li><span><b>Service Strategy</b> (Strategie): Welche IT-Services werden angeboten, welche Ziele sollen sie erfüllen?</span></li>
+        <li><span><b>Service Design</b> (Planung und Gestaltung): Wie wird der Service aufgebaut, welche Anforderungen muss er erfüllen?</span></li>
+        <li><span><b>Service Transition</b> (Einführung): umsetzen, testen und in den Betrieb übernehmen.</span></li>
+        <li><span><b>Service Operation</b> (Betrieb): im Tagesgeschäft betreiben, Störungen bearbeiten.</span></li>
+        <li><span><b>Continual Service Improvement</b>: Qualität regelmäßig prüfen und verbessern. Umschließt alle anderen Phasen.</span></li>
+      </ol>
+    </div>
+    <div class="merke warn"><b>Nachteil von ITIL v3</b><span>Viele Unternehmen haben die fünf Bereiche sehr strikt getrennt. Die Prozesse wurden oft zu starr umgesetzt und konnten sich nur schwer an Veränderungen anpassen.</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">ITIL 4 · Fokus Wert für Kunden</span><h2>Das Service-Wertsystem (SVS)</h2></div>
+    <p>ITIL 4 fragt: Wie wird aus einer Anforderung ein wertvoller Service? Die Antwort ist das Service-Wertsystem. In seiner Mitte liegt die Service-Wertschöpfungskette mit sechs Aktivitäten, die in beliebiger Reihenfolge und auch mehrfach durchlaufen werden dürfen.</p>
+    <div class="fig">
+      <div class="svs">
+        <span class="eyebrow" style="color:var(--accent)">Service Value System (SVS)</span>
+        <div class="svs-row"><div><b>Leitprinzipien</b>geben Orientierung für Entscheidungen</div><div><b>Governance</b>sorgt dafür, dass Regeln, Verantwortlichkeiten und Unternehmensziele eingehalten werden</div></div>
+        <div class="svs-mid">
+          <div class="svs-io">Chance /<br>Nachfrage</div>
+          <div class="chainbox">
+            <span class="eyebrow">Service Value Chain · 6 Aktivitäten</span>
+            <div class="plan">Planung<small>Plan</small></div>
+            <div>Engagement<small>Engage</small></div>
+            <div>Design &amp; Transition<small>Design &amp; Transition</small></div>
+            <div>Erhalten / Erstellen<small>Obtain / Build</small></div>
+            <div style="grid-column:1/-1">Bereitstellung &amp; Support<small>Deliver &amp; Support</small></div>
+            <div class="imp">Verbesserung<small>Improve · wirkt auf alle</small></div>
+          </div>
+          <div class="svs-io">Wert für<br>Kunden</div>
+        </div>
+        <div class="svs-row"><div><b>Practices (34)</b>weiterentwickelte v3-Prozesse, flexibler anpassbar</div><div><b>Continual Improvement</b>bleibt zentral und wirkt in allen Bereichen</div></div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:6px"><h3>Die 7 Leitprinzipien</h3></div>
+    <ul class="principles">
+      <li>Fokus auf Wert<i>Focus on value</i></li>
+      <li>Dort beginnen, wo man steht<i>Start where you are</i></li>
+      <li>Iterativ mit Feedback vorangehen<i>Progress iteratively with feedback</i></li>
+      <li>Zusammenarbeiten und Sichtbarkeit fördern<i>Collaborate and promote visibility</i></li>
+      <li>Ganzheitlich denken und arbeiten<i>Think and work holistically</i></li>
+      <li>Einfach und praktisch halten<i>Keep it simple and practical</i></li>
+      <li>Optimieren und automatisieren<i>Optimize and automate</i></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Gegenüberstellung</span><h2>Fünf Entscheidungsfragen</h2></div>
+    <div class="tbl"><table class="cmp">
+      <thead><tr><th>Entscheidungsfrage</th><th>ITIL v3</th><th>ITIL 4</th></tr></thead>
+      <tbody>
+        <tr><td>Wie stark gibt das Modell die Reihenfolge der Arbeit vor?</td><td class="c-mid"><span class="badge b-mid">Kommt darauf an</span><br>Die fünf Phasen legen eine Abfolge nahe. Das schafft Ordnung, passt aber schlecht zu Abläufen, die mehrfach zwischen Kunde und Betrieb hin und her springen.</td><td class="c-good"><span class="badge b-good">Stärke</span><br>Wertströme setzen sich frei aus sechs Aktivitäten zusammen und dürfen dieselbe Aktivität mehrfach durchlaufen.</td></tr>
+        <tr><td>Wie gut lässt sich das Modell auf agile Teams und DevOps anwenden?</td><td class="c-bad"><span class="badge b-bad">Schwäche</span><br>Die Phasenlogik unterstellt einen Übergabepunkt zwischen Entwicklung und Betrieb, den es in gemeinsam verantworteten Teams nicht gibt.</td><td class="c-good"><span class="badge b-good">Stärke</span><br>Leitprinzipien wie „Progress iteratively with feedback“ und die Aktivität Design and Transition sind auf kurze Zyklen ausgelegt.</td></tr>
+        <tr><td>Wie eindeutig lässt sich vorhandene Prozessdokumentation zuordnen?</td><td class="c-good"><span class="badge b-good">Stärke</span><br>Ein Prozess entspricht einem Kapitel. Das macht bestehende Handbücher leicht auffindbar.</td><td class="c-mid"><span class="badge b-mid">Kommt darauf an</span><br>Eine Practice umfasst neben dem Ablauf auch Rollen, Werkzeuge und Lieferanten. Ein altes Kapitel verteilt sich deshalb oft auf mehrere Stellen.</td></tr>
+        <tr><td>Kann man die Zertifizierung heute noch erwerben?</td><td class="c-bad"><span class="badge b-bad">Schwäche</span><br>Neue v3-Prüfungen werden nicht mehr angeboten. Bestehende Zertifikate zählen nur noch als Zugang zur Transition auf Version 5.</td><td class="c-mid"><span class="badge b-mid">Kommt darauf an</span><br>Alle Module sind verfügbar, allerdings nur bis zum 31. Dezember 2027.</td></tr>
+        <tr><td>Wie gut liefert das Modell Sprache für die Geschäftsleitung?</td><td class="c-mid"><span class="badge b-mid">Kommt darauf an</span><br>Service Strategy adressiert die Führungsebene, bleibt aber ein Kapitel unter fünf.</td><td class="c-good"><span class="badge b-good">Stärke</span><br>Governance ist ein eigener Baustein des Wertsystems. Wert wird beim Empfänger gemessen, nicht am Durchsatz der IT.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Kurz gesagt</span><h2>Starr gegen dynamisch</h2></div>
+    <div class="split">
+      <div class="card"><span class="k">ITIL v3 · starres Konzept</span><p>Betrachtet IT-Services als festen Lebenszyklus mit fünf klar getrennten Phasen und <b>Prozessen</b>.</p></div>
+      <div class="card"><span class="k">ITIL 4 · dynamisches Konzept</span><p>Betrachtet IT-Services ganzheitlich und flexibel, mit <b>Practices</b>, und konzentriert sich darauf, kontinuierlich Mehrwert für Kunden und Unternehmen zu schaffen.</p></div>
+    </div>
+    <div class="merke"><b>Ausblick: ITIL Version 5</b><span>ITIL v5 wurde am 12. Februar 2026 offiziell von PeopleCert veröffentlicht, nach einem Early-Access-Rollout ab Ende Januar 2026.</span></div>
+  </section>
+
+  <details class="exam"><summary>Nenne die sechs Aktivitäten der ITIL-4-Wertschöpfungskette.</summary><div><p>Planung, Verbesserung, Engagement, Design und Transition, Erhalten/Erstellen sowie Bereitstellung und Support.</p></div></details>
+  <details class="exam"><summary>Was wurde aus den ITIL-v3-Prozessen in ITIL 4?</summary><div><p>Sie wurden zu <b>34 Practices</b> weiterentwickelt. Eine Practice ist breiter als ein Prozess (sie umfasst auch Rollen, Werkzeuge, Lieferanten) und lässt sich besser an das eigene Unternehmen anpassen.</p></div></details>
+  <footer class="page-foot" data-foot="itil"></footer>
+</section>
+
+<!-- =================================================== RAHMENWERKE -->
+<section class="page" data-page="rahmenwerke" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 5 · Frameworks, Normen, Zertifizierungen</span>
+    <h1>Die Landkarte der Rahmenwerke</h1>
+    <p class="lead">Rund um ITSM gibt es viele Normen und Frameworks. Sie lassen sich in vier Themenfelder sortieren. Klicke ein Rahmenwerk an, um die Erklärung zu sehen.</p>
+  </header>
+
+  <section class="sec">
+    <div class="fw-map" id="fwMap"></div>
+    <div class="fw-detail" id="fwDetail" aria-live="polite"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Grundbegriffe</span><h2>Norm oder Framework?</h2></div>
+    <div class="grid2">
+      <div class="card"><span class="k">Norm (Standard)</span><p>Legt <b>Anforderungen</b> fest: <i>was</i> erfüllt sein muss. Eine Organisation kann sich von einer unabhängigen Stelle prüfen und <b>zertifizieren</b> lassen.</p><p class="ex"><b>Beispiele:</b> ISO 9001, ISO/IEC 27001</p></div>
+      <div class="card"><span class="k">Framework (Rahmenwerk)</span><p>Sammelt <b>Empfehlungen und Best Practices</b>: <i>wie</i> man etwas gut macht. Meist werden Personen geschult und zertifiziert, nicht die Organisation.</p><p class="ex"><b>Beispiele:</b> ITIL, FitSM, COBIT</p></div>
+    </div>
+    <div class="tbl"><table class="cert">
+      <thead><tr><th>Rahmenwerk</th><th>Organisation zertifizierbar</th><th>Personen zertifizierbar</th><th>Reifegrad-Bewertung</th></tr></thead>
+      <tbody>
+        <tr><td>ISO 9001</td><td class="yes">ja</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>ISO/IEC 27001</td><td class="yes">ja</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>ITIL</td><td class="no">nein</td><td class="yes">ja</td><td class="no">–</td></tr>
+        <tr><td>FitSM</td><td class="no">nein</td><td class="yes">ja</td><td class="no">–</td></tr>
+        <tr><td>COBIT</td><td class="no">nein</td><td class="yes">ja</td><td class="no">–</td></tr>
+        <tr><td>CMMI · ISO/IEC 33001</td><td class="no">–</td><td class="no">–</td><td class="yes">ja</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fig-cap">Personenzertifikate für ISO 9001 und 27001 gibt es auch (z. B. Auditor), die Normen selbst richten sich aber an die Organisation.</p>
+  </section>
+
+  <details class="exam"><summary>Welche Rahmenwerke gehören zur Informationssicherheit und welche zum Qualitätsmanagement?</summary><div><p><b>Informationssicherheit:</b> ISO/IEC 27000-Familie (zertifizierbar ist ISO/IEC 27001).<br><b>Qualitätsmanagement:</b> ISO 9000 / ISO 9001.</p></div></details>
+  <details class="exam"><summary>Was ist der Unterschied zwischen ITIL und einer ISO-Norm?</summary><div><p>ITIL ist eine Best-Practice-Sammlung, die beschreibt, <i>wie</i> man ITSM gut umsetzt. Zertifiziert werden Personen. Eine ISO-Norm legt Anforderungen fest, <i>was</i> erfüllt sein muss, und die Organisation selbst kann zertifiziert werden.</p></div></details>
+  <footer class="page-foot" data-foot="rahmenwerke"></footer>
+</section>
+
+<!-- =================================================== MASLOW -->
+<section class="page" data-page="maslow" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 6 · Rechercheaufgabe</span>
+    <h1>Bedürfnispyramide und Reifegrad</h1>
+    <p class="lead">Die Maslow-Pyramide stammt aus der Psychologie, CMMI aus dem Software Engineering. Trotzdem folgen beide derselben Logik. Klicke eine Stufe an: Pyramide und Treppe zeigen dir die passende Gegenstelle.</p>
+  </header>
+
+  <div class="task">
+    <span class="eyebrow">Deine Aufgabe</span>
+    <p class="quote">„Was hat der Reifegrad mit der Maslow-Pyramide zu tun?“</p>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Teil 1 · Psychologie</span><h2>Die Bedürfnispyramide nach Maslow</h2></div>
+    <p>Der US-Psychologe <b>Abraham Maslow</b> wollte beschreiben, was Menschen motiviert. Sein Modell ordnet Bedürfnisse in Stufen. Erst wenn eine untere Stufe weitgehend erfüllt ist, wird die nächste wichtig. Wer hungert, denkt nicht an Selbstverwirklichung.</p>
+    <dl class="facts">
+      <dt>Person</dt><dd>Abraham Harold Maslow (1908–1970), US-amerikanischer Psychologe, Mitbegründer der humanistischen Psychologie</dd>
+      <dt>Veröffentlichung</dt><dd>1943 im Aufsatz „A Theory of Human Motivation“, ausgebaut 1954 im Buch „Motivation and Personality“</dd>
+      <dt>Stufen</dt><dd>klassisch 5 Stufen. Maslow ergänzte später eine 6. Stufe, die <b>Transzendenz</b> (über das eigene Ich hinaus, z. B. anderen helfen).</dd>
+      <dt>Pyramidenform</dt><dd>Die Pyramide hat Maslow selbst nie gezeichnet. Sie wurde später in Lehrbüchern zur Management- und Motivationslehre populär.</dd>
+    </dl>
+    <div class="merke warn"><b>Jahreszahl prüfen</b><span>In deinen Notizen steht 1958. Üblich zitiert werden 1943 (Theorie) und 1954 (Buch). Nimm für die Schule am besten 1943.</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Teil 2 · Prozessreife</span><h2>CMMI und die fünf Reifegrade</h2></div>
+    <p><b>CMMI</b> (Capability Maturity Model Integration) ist ein Reifegradmodell aus dem Software Engineering. Es bewertet, wie gut eine Organisation ihre Prozesse beherrscht. Ein höherer Reifegrad bedeutet: Verbesserung in den Prozessgebieten, bessere Planbarkeit, weniger Chaos.</p>
+    <dl class="facts">
+      <dt>Herkunft</dt><dd>Software Engineering Institute (SEI) der Carnegie Mellon University, USA. Vorläufer war das CMM (1991). Heute gehört CMMI zu ISACA.</dd>
+      <dt>Reifegrad</dt><dd>bewertet die <b>gesamte Organisation</b> über eine festgelegte Gruppe von Prozessgebieten (Maturity Level 1–5)</dd>
+      <dt>Fähigkeitsgrad</dt><dd>bewertet ein <b>einzelnes Prozessgebiet</b> (Capability Level)</dd>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Teil 3 · Der Vergleich</span><h2>Stufe für Stufe nebeneinander</h2></div>
+    <div class="fig">
+      <div class="duo">
+        <div>
+          <h3>Maslow · der Mensch</h3>
+          <div class="pyr" id="pyr"></div>
+          <div class="pyr-legend"><b>Stufe 5</b><span>Wachstumsbedürfnis: nie ganz erfüllt, treibt weiter an</span><b>Stufe 1–4</b><span>Defizitbedürfnisse: Fehlen sie, entsteht Mangel</span></div>
+        </div>
+        <div>
+          <h3>CMMI · die Organisation</h3>
+          <div class="stairs" id="stairs"></div>
+          <div class="pyr-legend"><b>Stufe 5</b><span>Optimierung: ständige Verbesserung, nie „fertig“</span><b>Stufe 1–4</b><span>Mängel in den Prozessen beheben, Stabilität aufbauen</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bridge" id="bridge" aria-live="polite"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Analyse</span><h2>Gemeinsamkeiten und Unterschiede</h2></div>
+    <div class="grid2">
+      <div class="card"><span class="k">Gemeinsamkeiten</span>
+        <ul class="clean">
+          <li><b>Stufenmodell:</b> Jede Stufe baut auf der darunter auf.</li>
+          <li><b>Kein Überspringen:</b> Wer Stufe 4 will, muss 2 und 3 erfüllen.</li>
+          <li><b>Unten Mangel, oben Wachstum:</b> Die unteren Stufen beheben Defizite, die oberste steht für Entfaltung bzw. Optimierung.</li>
+          <li><b>Kein Endpunkt:</b> Selbstverwirklichung und Optimierung sind nie abgeschlossen.</li>
+          <li><b>Zweck:</b> Beide zeigen, wo man steht und was als Nächstes kommt.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="k">Unterschiede</span>
+        <ul class="clean">
+          <li><b>Gegenstand:</b> Maslow beschreibt die Motivation eines <b>Menschen</b>, CMMI die Prozessreife einer <b>Organisation</b>.</li>
+          <li><b>Messbarkeit:</b> CMMI wird formal durch geschulte Prüfer bewertet (Appraisal). Maslow ist ein Denkmodell ohne Prüfung.</li>
+          <li><b>Strenge:</b> Bei Maslow können Bedürfnisse gleichzeitig wirken, die Reihenfolge ist wissenschaftlich umstritten. Bei CMMI ist die Reihenfolge der Reifegrade fest definiert.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="eyebrow">Transfer · Denkmodell</span><h2>Die Bedürfnispyramide eines IT-Nutzers</h2></div>
+    <p>Dieselbe Logik hilft im Service-Alltag: Niemand freut sich über ein neues Feature, wenn das System ständig ausfällt. Erst die Basis, dann der Komfort.</p>
+    <div class="fig">
+      <div class="it-pyr">
+        <div class="t5" style="width:min(100%,260px)"><b>Innovation</b>neue Funktionen, die begeistern</div>
+        <div class="t4" style="width:min(100%,360px)"><b>Effizienz</b>schnell, gut bedienbar, Self-Service</div>
+        <div class="t3" style="width:min(100%,460px)"><b>Support</b>Servicedesk hilft, wenn etwas klemmt</div>
+        <div class="t2" style="width:min(100%,560px)"><b>Sicherheit und Zuverlässigkeit</b>Daten geschützt, SLA wird eingehalten</div>
+        <div class="t1" style="width:100%"><b>Verfügbarkeit</b>der Service läuft überhaupt</div>
+      </div>
+      <p class="fig-cap">Eigenes Denkmodell zur Veranschaulichung, keine offizielle Norm.</p>
+    </div>
+  </section>
+
+  <div class="answer">
+    <span class="eyebrow">Antwort für die Schule</span>
+    <p><b>Beide Modelle sind Stufenmodelle, bei denen jede Stufe auf der vorherigen aufbaut.</b> Wie ein Mensch sich nach Maslow erst um Selbstverwirklichung kümmert, wenn seine Grundbedürfnisse erfüllt sind, kann eine Organisation ihre Prozesse erst dann optimieren (Reifegrad 5), wenn sie sie vorher geplant (2), standardisiert (3) und messbar gemacht (4) hat.</p>
+    <p>Stufen lassen sich in beiden Modellen nicht überspringen. Die unteren Stufen beheben Mängel, die oberste steht für Wachstum und ist nie abgeschlossen. Der Unterschied: Maslow beschreibt die Motivation eines Menschen, CMMI die Prozessreife einer Organisation, und CMMI kann formal bewertet werden.</p>
+  </div>
+  <footer class="page-foot" data-foot="maslow"></footer>
+</section>
+
+<!-- =================================================== QUIZ -->
+<section class="page" data-page="quiz" hidden>
+  <header class="page-head">
+    <span class="eyebrow">Kapitel 7 · Selbsttest</span>
+    <h1>Lernkarten</h1>
+    <p class="lead">Lies die Frage, antworte im Kopf und dreh die Karte um. Karten mit „Gewusst“ verschwinden aus dem Stapel, „Nochmal“ legt sie nach hinten.</p>
+  </header>
+  <section class="sec fc-wrap">
+    <div class="seg" id="fcTopics" role="group" aria-label="Thema wählen"></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="Karte umdrehen">
+      <div class="fc-in">
+        <div class="fc-face fc-front"><span class="eyebrow" id="fcTopic"></span><p class="q" id="fcQ"></p><span class="hint">Klicken oder Leertaste: umdrehen</span></div>
+        <div class="fc-face fc-back"><span class="eyebrow">Antwort</span><p class="a" id="fcA"></p></div>
+      </div>
+    </div>
+    <div class="fc-bar">
+      <span class="fc-count" id="fcCount"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn b-again" id="fcAgain" type="button">Nochmal</button>
+        <button class="btn b-know" id="fcKnow" type="button">Gewusst</button>
+        <button class="btn" id="fcReset" type="button">Stapel neu mischen</button>
+      </div>
+    </div>
+  </section>
+  <footer class="page-foot" data-foot="quiz"></footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var PAGES=[
+ {id:"start",n:"00",t:"Überblick",d:"Was ITSM ist und warum es das gibt"},
+ {id:"grundlagen",n:"01",t:"Servicearten & Rahmen",d:"Verfügbarkeit, Servicedesk, SLA, KPI, SOA, Cloud"},
+ {id:"imacrd",n:"02",t:"IMAC/R/D",d:"Der Lebenszyklus eines IT-Geräts"},
+ {id:"prozesse",n:"03",t:"ITSM-Prozesse",d:"19 Teilbereiche, sortiert nach Phase"},
+ {id:"itil",n:"04",t:"ITIL v3 vs. 4",d:"Lebenszyklus gegen Wertsystem"},
+ {id:"rahmenwerke",n:"05",t:"Rahmenwerke",d:"Normen und Frameworks im Überblick"},
+ {id:"maslow",n:"06",t:"Maslow & Reifegrad",d:"Deine Rechercheaufgabe, ausgearbeitet"},
+ {id:"quiz",n:"07",t:"Lernkarten",d:"Selbsttest über alle Kapitel"}
+];
+var LEARN=PAGES.filter(function(p){return p.id!=="start"&&p.id!=="quiz";});
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||"null");}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+var done=store("lf06-done")||[];
+function $(s,r){return (r||document).querySelector(s);}
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;}
+
+/* ---------- Navigation ---------- */
+var nav=$("#nav"),sel=$("#navSelect"),path=$("#pathGrid");
+PAGES.forEach(function(p){
+  var li=el("li");li.appendChild(el("a",{href:"#"+p.id,"data-id":p.id},'<span class="n">'+p.n+'</span><span>'+p.t+'</span><span class="ok" data-ok="'+p.id+'">✓</span>'));nav.appendChild(li);
+  sel.appendChild(el("option",{value:p.id},p.n+" · "+p.t));
+  if(p.id!=="start")path.appendChild(el("a",{href:"#"+p.id},'<span class="top"><span class="eyebrow">Kapitel '+p.n.replace(/^0/,"")+'</span><span class="st" data-st="'+p.id+'"></span></span><b>'+p.t+'</b><span class="d">'+p.d+'</span>'));
+});
+sel.addEventListener("change",function(){location.hash=sel.value;});
+function renderDone(){
+  document.querySelectorAll("[data-ok]").forEach(function(o){o.classList.toggle("on",done.indexOf(o.dataset.ok)>-1);});
+  document.querySelectorAll("[data-st]").forEach(function(o){var on=done.indexOf(o.dataset.st)>-1;o.textContent=on?"✓ gelernt":"offen";o.classList.toggle("on",on);});
+  document.querySelectorAll(".done-btn").forEach(function(b){var on=done.indexOf(b.dataset.id)>-1;b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Als gelernt markiert":"Als gelernt markieren";});
+  var c=LEARN.filter(function(p){return done.indexOf(p.id)>-1;}).length;
+  $("#progressText").textContent=c+" von "+LEARN.length+" Kapiteln gelernt";
+  $("#progressBar").style.width=(c/LEARN.length*100)+"%";
+}
+document.querySelectorAll("[data-foot]").forEach(function(f){
+  var id=f.dataset.foot,i=PAGES.findIndex(function(p){return p.id===id;});
+  var pager=el("div",{"class":"pager"});
+  if(i>0){var p=PAGES[i-1];pager.appendChild(el("a",{href:"#"+p.id},"<small>← zurück</small>"+p.t));}
+  if(i<PAGES.length-1){var q=PAGES[i+1];pager.appendChild(el("a",{href:"#"+q.id},"<small>weiter →</small>"+q.t));}
+  f.appendChild(pager);
+  if(id!=="start"&&id!=="quiz"){
+    var b=el("button",{"class":"btn done-btn",type:"button","data-id":id,"aria-pressed":"false"},"Als gelernt markieren");
+    b.addEventListener("click",function(){var k=done.indexOf(id);if(k>-1)done.splice(k,1);else done.push(id);store("lf06-done",done);renderDone();});
+    f.appendChild(b);
+  }
+});
+function route(){
+  var id=location.hash.replace("#","");
+  if(!PAGES.some(function(p){return p.id===id;}))id="start";
+  document.querySelectorAll(".page").forEach(function(s){s.hidden=s.dataset.page!==id;});
+  nav.querySelectorAll("a").forEach(function(a){if(a.dataset.id===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  sel.value=id;window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();renderDone();
+
+/* ---------- Verfügbarkeit ---------- */
+var AV=[99,99.5,99.9,99.95,99.99,99.999],avSeg=$("#avSeg");
+function fmt(h){var s=Math.round(h*3600),d=Math.floor(s/86400);s-=d*86400;var hh=Math.floor(s/3600);s-=hh*3600;var m=Math.floor(s/60);s-=m*60;var out=[];if(d)out.push(d+" d");if(hh)out.push(hh+" h");if(m)out.push(m+" min");if(s&&!d)out.push(s+" s");return out.join(" ")||"0 s";}
+function de(n){return String(n).replace(".",",");}
+function setAv(v){
+  avSeg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.v===v));});
+  var off=(100-v)/100;$("#avBig").textContent=de(v)+" %";
+  var rows=[["pro Jahr",8760],["pro Monat",730],["pro Woche",168],["pro Tag",24]];
+  $("#avBody").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+fmt(r[1]*off)+"</td></tr>";}).join("");
+  var nines=(String(v).replace(".","").match(/9/g)||[]).length;
+  $("#avText").textContent=v>=99.99?"Sehr hoch. Dafür braucht man Redundanz an fast jeder Stelle, das kostet viel Geld.":v>=99.9?"Üblicher Wert für geschäftskritische Services wie einen Onlineshop.":"Für interne Services ohne Zeitdruck oft ausreichend.";
+}
+AV.forEach(function(v){var b=el("button",{type:"button","data-v":v,"aria-pressed":"false"},de(v)+" %");b.addEventListener("click",function(){setAv(v);});avSeg.appendChild(b);});
+setAv(99.9);
+
+/* ---------- Cloud ---------- */
+var LAYERS=["Anwendung","Daten","Laufzeit & Middleware","Betriebssystem","Virtualisierung","Server & Speicher","Netzwerk & Rechenzentrum"];
+var MODELS={
+ onprem:{t:"On-Premises",cells:["you","you","you","you","you","you","you"],full:"Alles selbst",what:"Zum Vergleich: alles steht im eigenen Rechenzentrum.",ex:"Eigener Serverraum im Keller",you:"alles"},
+ iaas:{t:"IaaS",cells:["you","you","you","you","prov","prov","prov"],full:"Infrastructure as a Service",what:"Der Provider stellt virtuelle Hardware und Infrastruktur bereit.",ex:"Microsoft Azure Virtual Machines, Amazon EC2",you:"Betriebssystem, Programme, Daten"},
+ paas:{t:"PaaS",cells:["you","you","prov","prov","prov","prov","prov"],full:"Platform as a Service",what:"Der Provider stellt zusätzlich die Entwicklungsplattform bereit.",ex:"Azure App Service, Google App Engine",you:"Anwendungen, Daten"},
+ saas:{t:"SaaS",cells:["prov","prov","prov","prov","prov","prov","prov"],full:"Software as a Service",what:"Fertige Software wird über das Internet genutzt. Nichts installieren, nichts warten.",ex:"Microsoft 365, Microsoft Teams, Salesforce",you:"nur die Nutzung (und deine Inhalte)"},
+ faas:{t:"FaaS",cells:["you*","you","prov","prov","prov","prov","prov"],full:"Function as a Service",what:"Einzelne Programmfunktionen laufen in der Cloud, ausgelöst durch ein Ereignis. Bezahlt wird pro Aufruf.",ex:"Azure Functions, AWS Lambda. Beispiel: Beim Hochladen eines Bildes startet automatisch eine Funktion, die es verkleinert.",you:"nur den Code einzelner Funktionen"}
+};
+var KEYS=["onprem","iaas","paas","saas","faas"],cloudSeg=$("#cloudSeg");
+function setCloud(k){
+  cloudSeg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k===k));});
+  var m=MODELS[k];
+  $("#cloudInfo").innerHTML='<span class="big">'+m.t+'</span><b>'+m.full+'</b><span>'+m.what+'</span><span style="font-size:.9rem;color:var(--muted)"><b style="color:var(--ink)">Du verwaltest:</b> '+m.you+' · <b style="color:var(--ink)">Beispiele:</b> '+m.ex+'</span>';
+  var h="<thead><tr><th>Schicht</th>"+KEYS.map(function(x){return '<th class="'+(x===k?"sel":"")+'">'+MODELS[x].t+"</th>";}).join("")+"</tr></thead><tbody>";
+  LAYERS.forEach(function(L,i){h+="<tr><td>"+L+"</td>"+KEYS.map(function(x){var c=MODELS[x].cells[i],you=c.indexOf("you")===0;return '<td class="'+(you?"you":"prov")+(x===k?"":" dim")+'">'+(you?(c==="you*"?"Kunde (Funktionen)":"Kunde"):"Provider")+"</td>";}).join("")+"</tr>";});
+  $("#cloudTable").innerHTML=h+"</tbody>";
+}
+KEYS.forEach(function(k){var b=el("button",{type:"button","data-k":k,"aria-pressed":"false"},MODELS[k].t);b.addEventListener("click",function(){setCloud(k);});cloudSeg.appendChild(b);});
+setCloud("iaas");
+
+/* ---------- IMAC/R/D ---------- */
+var IMAC=[
+ {l:"I",w:"Install",x:180,y:42,d:"Installation und Inbetriebnahme neuer Hardware oder Software: Betriebssystem, Anwendersoftware für die Arbeit, Kommunikationstools, kompletter Arbeitsplatz.",s:["Der Server wird im Rechenzentrum physisch eingebaut und ans Netz angeschlossen.","Ein Betriebssystem wird installiert, z. B. Linux oder Windows.","Die benötigte Serversoftware wird installiert.","Ein Fernwartungszugang wird eingerichtet, z. B. SSH mit PuTTY."]},
+ {l:"M",w:"Move",x:282.2,y:101,d:"Umzug oder Verlagerung von IT-Geräten bzw. Arbeitsplätzen.",s:["Die Firma zieht an einen neuen Standort.","Die Daten werden gesichert, damit nichts verloren geht.","Der Server wird vom Netz getrennt und transportiert.","Geht beim Umzug etwas schief, werden die gesicherten Daten wiederhergestellt."]},
+ {l:"A",w:"Add",x:282.2,y:219,d:"Erweiterung eines bestehenden Systems durch zusätzliche Komponenten oder Funktionen.",s:["Die Nutzeranfragen steigen, die RAM-Auslastung ebenfalls.","Zusätzliche RAM-Riegel werden eingebaut (Add RAM).","Der Service ist wieder schneller."]},
+ {l:"C",w:"Change",x:180,y:278,d:"Änderung oder Anpassung einer bestehenden IT-Konfiguration.",s:["Alle CPU-Kerne sind dauerhaft ausgelastet.","Die CPU wird gegen eine stärkere getauscht (Change CPU).","Zusammen mit dem zusätzlichen RAM läuft der Service wieder flüssig."]},
+ {l:"R",w:"Remove",x:77.8,y:219,d:"Entfernung von Hardware, Software oder Diensten aus dem produktiven Einsatz.",s:["Szenario 1: Das Unternehmen wächst, der Server schafft die Anfragen nicht mehr. Die Nutzer werden in Servicezeiten auf einen neuen Server migriert, der alte wird für diesen Zweck außer Betrieb genommen.","Szenario 2: Das Produkt bringt keinen Ertrag mehr. Das End of Service (EOS) wird angekündigt und der Server abgeschaltet."]},
+ {l:"D",w:"Dispose",x:77.8,y:101,d:"Fachgerechte Aussonderung und Entsorgung von Altgeräten unter Einhaltung von Datenschutz- und Umweltvorschriften.",s:["Der Server hat keinen Nutzen mehr, ein neuer Einsatzzweck findet sich nicht.","Er wird abgeschrieben.","Alle Daten werden sicher gelöscht.","Der Server wird verkauft oder entsorgt."]}
+];
+var svg=$("#imacSvg"),NS="http://www.w3.org/2000/svg";
+IMAC.forEach(function(p,i){
+  var g=document.createElementNS(NS,"g");g.setAttribute("class","imac-node");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",p.w);
+  g.innerHTML='<circle cx="'+p.x+'" cy="'+p.y+'" r="35"/><text class="lt" x="'+p.x+'" y="'+(p.y+5)+'">'+p.l+'</text><text class="lw" x="'+p.x+'" y="'+(p.y+20)+'">'+p.w+'</text>';
+  g.addEventListener("click",function(){setImac(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setImac(i);}});
+  svg.appendChild(g);
+});
+function setImac(i){
+  svg.querySelectorAll(".imac-node").forEach(function(g,j){g.classList.toggle("on",i===j);g.setAttribute("aria-pressed",String(i===j));});
+  var p=IMAC[i];
+  $("#imacPanel").innerHTML='<span class="eyebrow">Phase '+(i+1)+' von 6</span><div style="display:flex;align-items:baseline;gap:12px"><span class="big">'+p.l+'</span><h2>'+p.w+'</h2></div><p>'+p.d+'</p><div class="server"><span class="eyebrow">Beispiel: unser Server</span><ol class="steps">'+p.s.map(function(s){return "<li><span>"+s+"</span></li>";}).join("")+'</ol></div><div style="display:flex;gap:8px"><button class="btn" type="button" id="imPrev">← '+IMAC[(i+5)%6].w+'</button><button class="btn pri" type="button" id="imNext">'+IMAC[(i+1)%6].w+' →</button></div>';
+  $("#imPrev").onclick=function(){setImac((i+5)%6);};$("#imNext").onclick=function(){setImac((i+1)%6);};
+}
+setImac(0);
+
+/* ---------- Prozesse ---------- */
+var PHASES=[
+ {k:"all",t:"Alle",s:"19 Teilbereiche"},
+ {k:"strategy",t:"Strategy",s:"Was bieten wir an?"},
+ {k:"design",t:"Design",s:"Wie bauen wir es?"},
+ {k:"transition",t:"Transition",s:"Wie führen wir es ein?"},
+ {k:"operation",t:"Operation",s:"Wie betreiben wir es?"},
+ {k:"csi",t:"Improvement",s:"Wie wird es besser?"}
+];
+var PROCS=[
+ {p:"strategy",n:"Service-Portfolio-Management",e:"Service Portfolio Management",z:"Verwaltet das Serviceportfolio. Sorgt dafür, dass der Provider die richtige Mischung an Services anbietet, um die Geschäftsziele mit einem angemessenen Investitionsniveau zu erreichen.",x:"Die IT entscheidet, einen neuen Cloud-Speicher-Service aufzunehmen und den alten Fileserver-Service auszumustern."},
+ {p:"strategy",n:"Business-Relationship-Management",e:"BRM",z:"Erkennt die Bedürfnisse bestehender und potenzieller Kunden und stellt sicher, dass passende Services sie erfüllen.",x:"Im Quartalsgespräch sagt der Vertrieb: Wir brauchen künftig mobilen Zugriff auf das CRM."},
+ {p:"design",n:"Service-Level-Management",e:"SLM",z:"Schließt SLAs mit Kunden ab und entwirft Services passend zu den Zielen. Prüft, ob OLAs (intern) und UCs (Drittparteien) dazu passen. Überwacht die Service Levels und berichtet laufend über ihre Einhaltung.",x:"SLA: Störungen werden in 4 Stunden bearbeitet. Der Monatsbericht zeigt 97 % Einhaltung."},
+ {p:"design",n:"Service-Capacity-Management",e:"Capacity Management",z:"Stellt sicher, dass die Kapazität von Services und Infrastruktur wirtschaftlich für die vereinbarten Performance-Ziele reicht. Plant kurz-, mittel- und langfristig.",x:"Vor dem Weihnachtsgeschäft wird die Webshop-Infrastruktur um zwei Server erweitert.",kpi:[["Incidents wegen Kapazitätsengpass","Anzahl Incidents durch zu wenig Service- oder Component-Kapazität"],["Genauigkeit der Kapazitätsprognose","Abweichung der Vorhersage vom tatsächlichen Verlauf"],["Häufigkeit Kapazitätsanpassungen","Anzahl Anpassungen an sich ändernden Bedarf"],["Ungeplante Kapazitätsanpassungen","Unvorhergesehene Erweiterungen wegen Engpässen"],["Dauer für Lösen von Kapazitätsmängeln","Zeit bis ein erkannter Engpass beseitigt ist"],["Kapazitätsreserven","Prozent Reserve bei Normal- und Spitzenlast"],["Anteil Kapazitätsüberwachung","Prozent der Services und Komponenten unter Überwachung"]]},
+ {p:"design",n:"Service-Availability-Management",e:"Availability Management",z:"Definiert, analysiert, plant, misst und verbessert alle Faktoren der Verfügbarkeit. Sorgt dafür, dass Infrastruktur, Prozesse, Werkzeuge und Rollen für die vereinbarten Ziele geeignet sind.",x:"Für 99,9 % Verfügbarkeit werden redundante Netzteile und ein zweiter Internetanschluss eingeplant."},
+ {p:"design",n:"Service-Continuity-Management",e:"ITSCM",z:"Managt Risiken mit gravierenden Auswirkungen. Sorgt dafür, dass auch bei außergewöhnlichen Ereignissen die vereinbarten Mindestanforderungen erfüllt werden: durch Risikominderung und Wiederherstellungsplanung. Unterstützt das Business Continuity Management (BCM).",x:"Notfallplan: Fällt das Rechenzentrum aus, läuft der Mailservice nach spätestens 24 Stunden im Ausweich-Rechenzentrum."},
+ {p:"design",n:"Service-Catalog-Management",e:"Service Catalogue Management",z:"Entwickelt und pflegt den Servicekatalog mit präzisen Informationen zu den Services. Liefert allen anderen Prozessen Details, Status und Abhängigkeiten der Services.",x:"Die Intranet-Seite, auf der Mitarbeitende einen Laptop oder Zugriffsrechte bestellen."},
+ {p:"design",n:"Service-Security-Management",e:"Information Security Management",z:"Schützt alle Güter, Informationen, Daten und Services hinsichtlich Vertraulichkeit, Integrität und Verfügbarkeit. Ist meist in ein unternehmensweites Security Management eingebunden.",x:"Richtlinie: Alle Laptops werden verschlüsselt, Passwörter haben mindestens 12 Zeichen."},
+ {p:"design",n:"Requirements Engineering",e:"RE",extra:true,z:"Ermittelt, dokumentiert und verwaltet Anforderungen an ein System systematisch. Klare, umsetzbare Anforderungen vermeiden Missverständnisse und präzisieren die Ziele.",x:"Interviews mit der Buchhaltung ergeben: Rechnungen müssen 10 Jahre archiviert werden."},
+ {p:"transition",n:"Change-Management",e:"Change Management · ITIL 4: Change Enablement",z:"Steuert den Lebenszyklus aller Changes. Ziel: nützliche Änderungen ermöglichen und negative Auswirkungen auf die Services vermeiden. In ITIL 4 heißt es Change Enablement und ist eine Practice, aus der jede Organisation ihren eigenen Prozess ableitet.",x:"Ein Firewall-Update wird bewertet, genehmigt und am Samstagabend eingespielt."},
+ {p:"transition",n:"Configuration-Management",e:"Configuration Management",z:"Stellt Informationen über Infrastruktur und Services bereit. Dokumentiert Änderungen und prüft regelmäßig die Aktualität. Aktuelle und historische Infos zu allen Configuration Items (CIs) liegen in der CMDB.",x:"In der CMDB steht: SRV-WEB-01 hostet den Webshop und hängt am Switch SW-03."},
+ {p:"transition",n:"Knowledge-Management",e:"Knowledge Management",z:"Erfasst, analysiert, speichert und stellt Wissen bereit, damit einmal erworbenes Wissen nicht mühsam neu erarbeitet werden muss. Zentrale Ablage ist das SKMS.",x:"Ein Wiki-Artikel erklärt die VPN-Einrichtung. Der Servicedesk löst den Fall in 5 statt 30 Minuten."},
+ {p:"transition",n:"Data-Management",e:"Data Management",extra:true,z:"Sammelt, strukturiert, speichert, sichert und nutzt Daten über ihren ganzen Lebenszyklus, von der Erfassung bis zur Archivierung oder Löschung. Macht aus Rohdaten verlässliche Informationen.",x:"Ein Einzelhändler erfasst Kundendaten aus Online-Bestellungen, ordnet sie über eine Kunden-ID, sichert sie datenschutzkonform und nutzt sie für Berichte und Prognosen."},
+ {p:"operation",n:"Incident-Management",e:"Incident Management",z:"Verwaltet alle Incidents über ihren Lebenszyklus. Ziel: einen gestörten IT-Service für den Anwender so schnell wie möglich wiederherstellen.",x:"Outlook startet nicht. Der Servicedesk setzt das Profil zurück, die Person kann weiterarbeiten."},
+ {p:"operation",n:"Request-Fulfilment",e:"Request Fulfilment",z:"Bearbeitet Service Requests. Meist sind das kleine Standard-Changes oder Informationsanfragen.",x:"Passwort zurücksetzen, eine neue Maus bestellen, Frage nach den Öffnungszeiten des Servicedesks."},
+ {p:"operation",n:"Problem-Management",e:"Problem Management",z:"Verwaltet alle Problems. Verhindert, dass Incidents (wiederholt) auftreten, und minimiert die Auswirkungen nicht vermeidbarer Incidents. Proaktives Problem Management sucht in Incident-Daten nach Trends.",x:"Der VPN-Client stürzt jede Woche bei 20 Personen ab. Die Analyse findet einen fehlerhaften Treiber."},
+ {p:"operation",n:"Access-Management",e:"Access Management · auch Rights oder Identity Management",z:"Gibt autorisierten Anwendern das Recht, einen Service zu nutzen, und sperrt Unautorisierte aus. Setzt die Vorgaben des Information Security Managements um.",x:"Ein neuer Azubi erhält Zugriff auf das Ausbildungslaufwerk, aber nicht auf die Personalakten."},
+ {p:"csi",n:"Continual-Service-Improvement",e:"CSI",z:"Nutzt Methoden des Qualitätsmanagements, um aus Erfolgen und Misserfolgen zu lernen. Verbessert Effektivität und Effizienz der Prozesse und Services fortlaufend, z. B. mit dem PDCA-Zyklus (Plan, Do, Check, Act).",x:"Die Auswertung zeigt: 30 % aller Tickets sind Passwort-Resets. Daraufhin wird ein Self-Service-Portal eingeführt."}
+];
+var phaseBand=$("#phaseBand"),procGrid=$("#procGrid");
+function phaseName(k){return PHASES.filter(function(p){return p.k===k;})[0].t;}
+PHASES.forEach(function(p){
+  var cnt=p.k==="all"?PROCS.length:PROCS.filter(function(x){return x.p===p.k;}).length;
+  var b=el("button",{type:"button","class":"ph-"+(p.k==="all"?"strategy":p.k),"data-k":p.k,"aria-pressed":"false"},"<b>"+p.t+"</b><small>"+p.s+" · "+cnt+"</small>");
+  if(p.k==="all")b.style.setProperty("--pc","var(--muted)");
+  b.addEventListener("click",function(){setPhase(p.k);});phaseBand.appendChild(b);
+});
+function setPhase(k){
+  phaseBand.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k===k));});
+  procGrid.innerHTML="";
+  PROCS.filter(function(x){return k==="all"||x.p===k;}).forEach(function(x){
+    var c=el("article",{"class":"card proc ph-"+x.p});
+    var kp="";
+    if(x.kpi){kp='<details><summary>7 KPIs anzeigen</summary><div style="overflow-x:auto"><table><tbody>'+x.kpi.map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td></tr>";}).join("")+"</tbody></table></div></details>";}
+    c.innerHTML='<div class="head"><h3>'+x.n+'</h3><span class="tag">'+(x.extra?"Ergänzung":phaseName(x.p))+'</span></div><span class="en">'+x.e+'</span><p style="font-size:.94rem">'+x.z+'</p><p class="ex"><b>Beispiel:</b> '+x.x+'</p>'+kp;
+    procGrid.appendChild(c);
+  });
+}
+setPhase("all");
+
+/* ---------- Rahmenwerke ---------- */
+var FW=[
+ {c:"fw-c1",h:"Qualitätsmanagement",p:"Wie sichert eine Organisation gleichbleibende Qualität?",items:[
+   {k:"iso9001",n:"ISO 9000 / ISO 9001",t:"Norm",z:"Organisation",d:"Normenfamilie für Qualitätsmanagementsysteme. ISO 9000 erklärt die Grundbegriffe, ISO 9001 enthält die Anforderungen, nach denen sich jede Organisation zertifizieren lassen kann, egal ob Bäckerei oder IT-Dienstleister."}]},
+ {c:"fw-c2",h:"Informationssicherheit",p:"Wie schützt man Informationen?",items:[
+   {k:"iso27001",n:"ISO/IEC 27000-Familie",t:"Norm",z:"Organisation",d:"Normenreihe für Informationssicherheits-Managementsysteme (ISMS). Ziel ist der Schutz von Vertraulichkeit, Integrität und Verfügbarkeit. Zertifizierbar ist ISO/IEC 27001. (In deinen Notizen steht „ISO/IEC 2700“, gemeint ist die 27000-Familie.)"}]},
+ {c:"fw-c3",h:"IT-Service-Management",p:"Wie liefert die IT gute Services?",items:[
+   {k:"iso20000",n:"ISO/IEC 20000",known:true},
+   {k:"itil",n:"ITIL",t:"Framework",z:"Personen",d:"IT Infrastructure Library: die bekannteste Best-Practice-Sammlung für ITSM. Beschreibt, wie man Services plant, betreibt und verbessert. Aktuell im Einsatz: ITIL 4, neu ITIL Version 5. Siehe Kapitel 4."},
+   {k:"fitsm",n:"FitSM",t:"Framework",z:"Personen",d:"Schlankes, frei verfügbares ITSM-Rahmenwerk, entstanden in einem EU-geförderten Projekt. Bewusst einfach gehalten und kompatibel zur ISO/IEC 20000. Gut für kleinere Organisationen."},
+   {k:"cobit",n:"COBIT",t:"Framework",z:"Personen",d:"Control Objectives for Information and Related Technologies, herausgegeben von ISACA. Schwerpunkt IT-Governance: Wie steuert und kontrolliert die Unternehmensleitung die IT, damit sie die Geschäftsziele unterstützt? Ergänzt ITIL eher von der Führungsseite."}]},
+ {c:"fw-c4",h:"Reifegradmodelle",p:"Wie reif sind die Prozesse? Aus dem Software Engineering.",items:[
+   {k:"iso33001",n:"ISO/IEC 15504 / 33001",t:"Norm",z:"Bewertung",d:"Normen zur Bewertung von Prozessen (Process Assessment). ISO/IEC 15504 ist auch als SPICE bekannt und wurde von der Normenreihe ISO/IEC 330xx abgelöst. Ergebnis ist ein Fähigkeits- bzw. Reifegrad."},
+   {k:"cmmi",n:"CMMI",t:"Modell",z:"Bewertung",d:"Capability Maturity Model Integration mit fünf Reifegraden von Initial bis Optimizing. Ausführlich erklärt in Kapitel 6, zusammen mit der Maslow-Pyramide."}]}
+];
+var fwMap=$("#fwMap"),fwDetail=$("#fwDetail"),fwIndex={};
+FW.forEach(function(col){
+  var d=el("div",{"class":"fw-col "+col.c});d.innerHTML="<h3>"+col.h+"</h3><p>"+col.p+"</p>";
+  col.items.forEach(function(it){
+    fwIndex[it.k]=it;
+    var b=el("button",{type:"button","class":"fw"+(it.known?" known":""),"data-k":it.k},"<span>"+it.n+"</span>"+(it.known?'<span class="tag">✓ schon gelernt</span>':'<span class="tag">'+it.t+"</span>"));
+    if(it.known){b.disabled=true;b.setAttribute("aria-label","ISO/IEC 20000, bereits gelernt");}
+    else{b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){setFw(it.k);});}
+    d.appendChild(b);
+  });
+  fwMap.appendChild(d);
+});
+function setFw(k){
+  fwMap.querySelectorAll(".fw[aria-pressed]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k===k));});
+  var it=fwIndex[k];
+  fwDetail.innerHTML='<div style="display:flex;flex-direction:column;gap:8px"><h3>'+it.n+'</h3><p>'+it.d+'</p></div><div class="meta"><span class="tag">Art: '+it.t+'</span><span class="tag">Zertifiziert: '+it.z+'</span></div>';
+}
+setFw("itil");
+
+/* ---------- Maslow / CMMI ---------- */
+var LV=[
+ {m:"Physiologische Bedürfnisse",ms:"Essen, Trinken, Schlaf, Wärme",c:"Initial",cs:"Prozesse unvorhersehbar, kaum gesteuert, reaktiv. Erfolg hängt von einzelnen „Helden“ ab.",b:"Überleben",t:"Ohne Essen und Schlaf kein Mensch, ohne irgendwie erledigte Arbeit keine Organisation. Auf Stufe 1 wird gearbeitet, aber chaotisch: wie jemand, der nur von Tag zu Tag überlebt."},
+ {m:"Sicherheitsbedürfnisse",ms:"Schutz, Wohnung, sicherer Arbeitsplatz, Ordnung",c:"Managed",cs:"Prozesse werden pro Projekt geplant und gesteuert, sind aber oft noch reaktiv.",b:"Stabilität und Planbarkeit",t:"Der Mensch sucht Schutz und Ordnung. Die Organisation schafft Planbarkeit durch Projektplanung, Anforderungsmanagement und Überwachung. Ergebnisse werden wiederholbar."},
+ {m:"Soziale Bedürfnisse",ms:"Freundschaft, Familie, Zugehörigkeit",c:"Defined",cs:"Organisationsweite Standardprozesse. Projekte passen sie an, die Organisation handelt proaktiv.",b:"Zugehörigkeit",t:"Der Mensch will dazugehören. Auf Stufe 3 arbeiten alle Projekte nach gemeinsamen Standards der Organisation: Alle sprechen dieselbe Sprache."},
+ {m:"Individualbedürfnisse",ms:"Anerkennung, Wertschätzung, Status, Erfolg",c:"Quantitatively Managed",cs:"Prozesse werden mit Kennzahlen gemessen und statistisch gesteuert.",b:"Anerkennung durch Leistung",t:"Wertschätzung braucht sichtbare Erfolge. Stufe 4 macht Leistung messbar: mit Kennzahlen (KPIs) lässt sich belegen, wie gut die Prozesse sind."},
+ {m:"Selbstverwirklichung",ms:"Potenzial entfalten, Kreativität, Sinn",c:"Optimizing",cs:"Fokus auf kontinuierliche Prozessverbesserung und Innovation.",b:"Entfaltung",t:"Selbstverwirklichung ist Wachstum ohne Ende. Stufe 5 verbessert sich ständig selbst und ist nie „fertig“, genau wie Continual Improvement in ITIL."}
+];
+var pyr=$("#pyr"),stairs=$("#stairs");
+for(var i=4;i>=0;i--){(function(i){
+  var top=30+14*(4-i),bot=30+14*(5-i);
+  var t=el("button",{type:"button","class":"tier t"+(i+1),"aria-pressed":"false"},LV[i].m+"<small>Stufe "+(i+1)+"</small>");
+  t.style.clipPath="polygon("+(50-top/2)+"% 0,"+(50+top/2)+"% 0,"+(50+bot/2)+"% 100%,"+(50-bot/2)+"% 100%)";
+  t.addEventListener("click",function(){setLv(i);});pyr.appendChild(t);
+  var s=el("button",{type:"button","class":"step t"+(i+1),"aria-pressed":"false"},"<small>Reifegrad "+(i+1)+"</small>"+LV[i].c);
+  s.style.marginLeft=(i*10.5)+"%";
+  s.addEventListener("click",function(){setLv(i);});stairs.appendChild(s);
+})(i);}
+function setLv(i){
+  var tiers=pyr.querySelectorAll(".tier"),steps=stairs.querySelectorAll(".step");
+  for(var j=0;j<5;j++){var on=(4-j)===i;tiers[j].classList.toggle("on",on);steps[j].classList.toggle("on",on);tiers[j].setAttribute("aria-pressed",String(on));steps[j].setAttribute("aria-pressed",String(on));}
+  var L=LV[i];
+  $("#bridge").innerHTML='<div class="side-t"><span class="eyebrow">Maslow · Stufe '+(i+1)+'</span><h4>'+L.m+'</h4><span style="color:var(--muted)">'+L.ms+'</span></div><div class="mid"><span class="k">gemeinsamer Kern</span><b>'+L.b+'</b><span aria-hidden="true" style="color:var(--muted)">⟷</span></div><div class="side-t"><span class="eyebrow">CMMI · Reifegrad '+(i+1)+'</span><h4>'+L.c+'</h4><span style="color:var(--muted)">'+L.cs+'</span></div><p class="bridge-text">'+L.t+'</p>';
+}
+setLv(0);
+
+/* ---------- Lernkarten ---------- */
+var TOPICS={grundlagen:"Rahmenbedingungen",imacrd:"IMAC/R/D",prozesse:"Prozesse",itil:"ITIL",rahmenwerke:"Rahmenwerke",maslow:"Maslow & CMMI"};
+var CARDS=[
+ ["grundlagen","Was ist IT-Service-Management (ITSM)?","Die Gesamtheit von Maßnahmen und Methoden, um Geschäftsprozesse bestmöglich durch die IT-Organisation zu unterstützen. ITSM beschreibt den Wandel der IT zur Kunden- und Serviceorientierung."],
+ ["grundlagen","Wie viel Ausfall erlauben 99,9 % Verfügbarkeit pro Jahr (24/7)?","Rund 8 Stunden und 46 Minuten (0,1 % von 8.760 Stunden = 8,76 h)."],
+ ["grundlagen","Was ist der Servicedesk?","Die zentrale Anlaufstelle (SPOC, Single Point of Contact) für Kunden und Mitarbeitende bei IT-Problemen oder Serviceanfragen."],
+ ["grundlagen","Serviceportfolio oder Servicekatalog: Was enthält was?","Portfolio: alle Services (geplant, aktiv, ausgemustert). Katalog: nur die aktuell verfügbaren Services, die Kunden bestellen können. Der Katalog ist Teil des Portfolios."],
+ ["grundlagen","Was ist der Unterschied zwischen SLA, OLA und UC?","SLA: Vereinbarung mit dem Kunden. OLA: Vereinbarung mit internen Teams. UC (Underpinning Contract): Vertrag mit externen Lieferanten."],
+ ["grundlagen","Was ist ein KPI? Nenne ein Beispiel.","Eine Kennzahl zur Messung der Servicequalität, z. B. „95 % aller Tickets werden innerhalb von 24 Stunden gelöst“."],
+ ["grundlagen","Was bedeutet SOA?","Service-Oriented Architecture: Ein System besteht aus einzelnen, selbstständigen Diensten (z. B. Login, Zahlung, Versand), die miteinander kommunizieren und einzeln aktualisiert werden können."],
+ ["grundlagen","Was verwaltet der Kunde bei IaaS, PaaS und SaaS selbst?","IaaS: Betriebssystem, Programme, Daten. PaaS: Anwendungen und Daten. SaaS: nichts, er nutzt nur die fertige Software."],
+ ["grundlagen","Nenne ein Beispiel für FaaS.","Beim Hochladen eines Bildes startet automatisch eine Funktion, die das Bild verkleinert. Dienste: Azure Functions, AWS Lambda."],
+ ["imacrd","Wofür steht IMAC/R/D?","Install, Move, Add, Change, Remove, Dispose: der Lebenszyklus eines IT-Geräts oder Systems."],
+ ["imacrd","Was ist der Unterschied zwischen Remove und Dispose?","Remove: aus dem produktiven Betrieb nehmen, das Gerät existiert noch. Dispose: endgültige Aussonderung mit sicherer Datenlöschung, Verkauf oder Entsorgung."],
+ ["imacrd","Ein Server bekommt mehr RAM und eine neue CPU. Welche Phasen sind das?","Add (RAM ergänzen) und Change (CPU tauschen)."],
+ ["prozesse","Incident oder Problem: Was ist der Unterschied?","Incident: einzelne Störung, Ziel ist schnelle Wiederherstellung. Problem: die Ursache hinter einem oder mehreren Incidents, Ziel ist Analyse und Vermeidung."],
+ ["prozesse","Was ist ein Service Request? Beispiel?","Eine Standardanfrage, bei der nichts kaputt ist, z. B. Passwort-Änderung oder Informationsanfrage. Bearbeitet von Request Fulfilment."],
+ ["prozesse","Was speichert die CMDB?","Die Configuration Items (CIs) wie Server, Software, Netzwerkkomponenten mit ihren Beziehungen, aktuell und historisch."],
+ ["prozesse","Was ist das SKMS?","Das Service Knowledge Management System: zentrales, meist verteiltes Repository für Daten, Informationen und Wissen über den ganzen Service-Lebenszyklus."],
+ ["prozesse","Availability Management oder IT Service Continuity Management?","Availability: Verfügbarkeit im Normalbetrieb planen, messen, verbessern. ITSCM: Risiken managen, damit auch bei Katastrophen ein Mindestservice läuft."],
+ ["prozesse","Was macht Access Management?","Es gibt autorisierten Anwendern Zugriff auf Services und sperrt Unautorisierte aus. Setzt die Vorgaben des Information Security Managements um."],
+ ["itil","Nenne die fünf Phasen von ITIL v3.","Service Strategy, Service Design, Service Transition, Service Operation, Continual Service Improvement."],
+ ["itil","Nenne die sechs Aktivitäten der ITIL-4-Wertschöpfungskette.","Planung, Verbesserung, Engagement, Design und Transition, Erhalten/Erstellen, Bereitstellung und Support."],
+ ["itil","Prozesse oder Practices: Was gilt für welche ITIL-Version?","ITIL v3: Prozesse. ITIL 4: 34 Practices, flexibler und an das Unternehmen anpassbar."],
+ ["itil","Was ist der Kernunterschied zwischen ITIL v3 und ITIL 4?","v3: fester Lebenszyklus mit getrennten Phasen (starr). ITIL 4: ganzheitlich und flexibel, Fokus auf kontinuierlichen Mehrwert für Kunden (dynamisch)."],
+ ["rahmenwerke","Ordne zu: ISO 9001, ISO/IEC 27001, COBIT, CMMI.","ISO 9001: Qualitätsmanagement. ISO/IEC 27001: Informationssicherheit. COBIT: IT-Governance (Umfeld ITSM). CMMI: Reifegradmodell."],
+ ["rahmenwerke","Norm oder Framework: Was ist der Unterschied?","Norm: legt Anforderungen fest, die Organisation kann zertifiziert werden. Framework: Best Practices, meist werden Personen zertifiziert."],
+ ["maslow","Welche Stufen hat die Maslow-Pyramide (von unten)?","Physiologische Bedürfnisse, Sicherheit, soziale Bedürfnisse, Individualbedürfnisse (Wertschätzung), Selbstverwirklichung. Später ergänzt: Transzendenz."],
+ ["maslow","Was sind Defizit- und Wachstumsbedürfnisse?","Defizitbedürfnisse (Stufe 1–4) erzeugen Mangel, wenn sie fehlen. Das Wachstumsbedürfnis (Selbstverwirklichung) ist nie ganz erfüllt und treibt weiter an."],
+ ["maslow","Nenne die fünf CMMI-Reifegrade.","1 Initial, 2 Managed, 3 Defined, 4 Quantitatively Managed, 5 Optimizing."],
+ ["maslow","Was hat der Reifegrad mit der Maslow-Pyramide zu tun?","Beide sind Stufenmodelle, jede Stufe baut auf der vorherigen auf und keine lässt sich überspringen. Unten werden Mängel behoben, oben steht Wachstum bzw. Optimierung. Maslow: Motivation eines Menschen. CMMI: Prozessreife einer Organisation."]
+];
+var fcTopic="all",deck=[],known=store("lf06-known")||[];
+var fc=$("#fc"),fcTopics=$("#fcTopics");
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function build(){deck=shuffle(CARDS.map(function(c,i){return i;}).filter(function(i){return (fcTopic==="all"||CARDS[i][0]===fcTopic)&&known.indexOf(i)<0;}));show();}
+function show(){
+  fc.classList.remove("flip");
+  var total=CARDS.filter(function(c){return fcTopic==="all"||c[0]===fcTopic;}).length;
+  var kn=CARDS.filter(function(c,i){return (fcTopic==="all"||c[0]===fcTopic)&&known.indexOf(i)>-1;}).length;
+  $("#fcCount").textContent=kn+" von "+total+" gewusst · "+deck.length+" im Stapel";
+  if(!deck.length){$("#fcTopic").textContent="Geschafft";$("#fcQ").textContent="Alle Karten in diesem Thema gewusst. Mische den Stapel neu, um noch einmal zu üben.";$("#fcA").textContent="";return;}
+  var c=CARDS[deck[0]];$("#fcTopic").textContent=TOPICS[c[0]];$("#fcQ").textContent=c[1];
+  setTimeout(function(){$("#fcA").textContent=c[2];},260);
+}
+[["all","Alle"]].concat(Object.keys(TOPICS).map(function(k){return [k,TOPICS[k]];})).forEach(function(t){
+  var b=el("button",{type:"button","data-k":t[0],"aria-pressed":String(t[0]==="all")},t[1]);
+  b.addEventListener("click",function(){fcTopic=t[0];fcTopics.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.k===fcTopic));});build();});
+  fcTopics.appendChild(b);
+});
+function flip(){if(deck.length)fc.classList.toggle("flip");}
+fc.addEventListener("click",flip);
+fc.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}});
+$("#fcKnow").addEventListener("click",function(){if(!deck.length)return;known.push(deck.shift());store("lf06-known",known);show();});
+$("#fcAgain").addEventListener("click",function(){if(!deck.length)return;deck.push(deck.shift());show();});
+$("#fcReset").addEventListener("click",function(){known=known.filter(function(i){return !(fcTopic==="all"||CARDS[i][0]===fcTopic);});store("lf06-known",known);build();});
+build();
+})();
+</script>
+
+</body></html>
